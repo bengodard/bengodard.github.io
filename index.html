@@ -1,0 +1,1514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Benjamin Godard</title>
+<meta name="description" content="Benjamin Godard - Teacher and Researcher in Applied Linguistics &amp; Technology at Iowa State University." />
+<meta name="author" content="Benjamin Godard" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Plus:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { margin: 0; width: 100%; }
+  :root {
+    color-scheme: light dark;
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --surface-2: #eef1f5;
+    --ink: #101828;
+    --muted: #475467;
+    --faint: #7a8699;
+    --line: #dde3ea;
+    --line-strong: #c3ccd8;
+    --accent: #1e4390;
+    --accent-2: #2e5aa8;
+    --teal: #0e7c86;
+    --grad: linear-gradient(90deg, #123a7d 0%, #2e5aa8 38%, #0e7c86 72%, #123a7d 100%);
+    /* Bluish-purplish gradient: dissertation vowel panel + photo contour.
+       Deep enough in both modes for white panel text to stay readable. */
+    --blue-purple-grad: linear-gradient(135deg, #17255f 0%, #27348f 30%, #43309e 55%, #622b96 78%, #2b2a7a 100%);
+    --nav-bg: rgba(246, 247, 249, .88);
+    --shadow: 0 1px 2px rgba(16, 24, 40, .05), 0 10px 30px -18px rgba(16, 24, 40, .25);
+    --shadow-lg: 0 2px 4px rgba(16, 24, 40, .06), 0 24px 48px -24px rgba(16, 24, 40, .3);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1017;
+      --surface: #121926;
+      --surface-2: #182130;
+      --ink: #edf1f7;
+      --muted: #a7b2c2;
+      --faint: #7d8a9c;
+      --line: #253041;
+      --line-strong: #35435a;
+      --accent: #8db1ec;
+      --accent-2: #a3b8f2;
+      --teal: #5fc4bd;
+      --grad: linear-gradient(90deg, #7aa5e8 0%, #93a9f0 38%, #5fc4bd 72%, #7aa5e8 100%);
+      --nav-bg: rgba(11, 16, 23, .88);
+      --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 10px 30px -18px rgba(0, 0, 0, .6);
+      --shadow-lg: 0 2px 4px rgba(0, 0, 0, .45), 0 24px 48px -24px rgba(0, 0, 0, .7);
+    }
+  }
+  body {
+    font-family: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: hidden;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; touch-action: manipulation; }
+  h1, h2, h3 { margin: 0; }
+  .hidden { display: none !important; }
+  ::selection { background: var(--accent); color: #fff; }
+
+  /* scroll progress — the gradient, in motion */
+  .scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 90; background: transparent; }
+  .scroll-progress span { display: block; height: 100%; width: 0; background: var(--grad); background-size: 200% 100%; animation: gradFlow 10s linear infinite; }
+  @keyframes gradFlow { to { background-position: 200% 0; } }
+
+  /* ---------- layout ---------- */
+  .wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+  section.block { margin-top: 96px; scroll-margin-top: 96px; }
+  .glass {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+  }
+  /* Section titles: solid ink with a short animated gradient rule beneath */
+  .section-title {
+    font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600;
+    font-size: clamp(1.9rem, 4.6vw, 2.7rem); line-height: 1.15; letter-spacing: -.01em;
+  }
+  .section-title::after {
+    content: ""; display: block; width: 64px; height: 3px; margin-top: 16px; border-radius: 2px;
+    background: var(--grad); background-size: 200% 100%; animation: gradFlow 10s linear infinite;
+  }
+  /* The one gradient-text moment: the name itself, hues shifting slowly */
+  .grad-text {
+    background: var(--grad); background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+    animation: gradFlow 12s linear infinite;
+  }
+  h2.grad-text, h3.grad-text, h4.grad-text, .brand.grad-text {
+    background: none; -webkit-text-fill-color: currentColor; color: var(--ink); animation: none;
+  }
+  .section-desc { color: var(--muted); font-size: 1.05rem; margin: 12px 0 0; max-width: 46rem; }
+  .sub-title { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: clamp(1.4rem, 3.4vw, 1.85rem); margin: 0 0 6px; }
+  .sub-desc { color: var(--muted); margin: 0 0 18px; }
+
+  /* reveal on scroll — restrained fade, no bounce */
+  .rv { opacity: 0; transform: translateY(14px); transition: opacity .55s ease, transform .55s ease; }
+  .rv.in { opacity: 1; transform: none; }
+
+  /* ---------- top bar ---------- */
+  .nav-shell {
+    position: sticky; top: 0; z-index: 60;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px) saturate(150%); -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border-bottom: 1px solid var(--line);
+  }
+  .pill-nav {
+    max-width: 1140px; margin: 0 auto; padding: 0 24px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 64px;
+  }
+  .pill-nav .brand {
+    font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: 1.2rem;
+    text-decoration: none; padding: 8px 4px; margin-right: auto; letter-spacing: -.01em;
+  }
+  .pill-nav .nlinks { display: flex; flex-wrap: wrap; gap: 2px; }
+  .pill-nav .nlinks a {
+    text-decoration: none; font-weight: 500; font-size: .95rem; color: var(--muted);
+    padding: 10px 12px; border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center;
+    transition: color .2s, background .2s;
+  }
+  .pill-nav .nlinks a:hover { color: var(--ink); background: var(--surface-2); }
+
+  /* ---------- hero ---------- */
+  .hero { padding-top: 64px; }
+  .hero-grid { display: grid; grid-template-columns: 1.04fr .96fr; gap: 48px; align-items: start; }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+  /* Gradient contour around the portrait: the wrapper's padding is the
+     ring, so the outer 168px size (and layout) stays exactly as before
+     and the photo itself is neither cropped differently nor retouched. */
+  .photo-ring {
+    width: 168px; height: 168px; margin-bottom: 26px;
+    padding: 6px; border-radius: 50%;
+    background: var(--blue-purple-grad); background-size: 220% 220%;
+    animation: bluePurpleShift 16s ease-in-out infinite alternate;
+    box-shadow: var(--shadow-lg);
+  }
+  .photo-ring img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center;
+    border-radius: 50%; border: 3px solid var(--surface);
+    display: block;
+  }
+  .hero h1 { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: clamp(2.9rem, 8vw, 4.9rem); line-height: 1.04; letter-spacing: -.015em; }
+  .role { font-size: clamp(1.12rem, 2.6vw, 1.35rem); font-weight: 600; margin: 18px 0 0; }
+  .role2 { font-size: 1.03rem; color: var(--muted); margin: 4px 0 0; }
+  .loc { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); margin: 10px 0 0; font-size: 1rem; }
+  .loc svg { width: 17px; height: 17px; color: var(--accent); }
+  .intro-panel { margin-top: 28px; padding: 24px 26px; }
+  .intro-panel p { margin: 0; font-size: 1.06rem; line-height: 1.8; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+  .chip-link {
+    display: inline-flex; align-items: center; gap: 9px; min-height: 48px;
+    padding: 11px 18px; border-radius: 10px; text-decoration: none; font-weight: 600; font-size: .98rem;
+    background: var(--surface); border: 1px solid var(--line-strong);
+    transition: border-color .2s, color .2s, box-shadow .2s;
+  }
+  .chip-link svg { width: 17px; height: 17px; color: var(--accent); }
+  .chip-link:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow); }
+
+  /* ---------- dissertation panel, floating French vowels behind it ---------- */
+  /* Slowly shifting bluish-purplish gradient behind the floating vowels;
+     panel text goes light-on-dark (scoped below) so it stays readable
+     in both light and dark mode. */
+  @keyframes bluePurpleShift {
+    from { background-position: 0% 40%; }
+    to { background-position: 100% 60%; }
+  }
+  .focus-panel {
+    padding: 28px 28px 24px; position: sticky; top: 88px; overflow: hidden; isolation: isolate;
+    background: var(--blue-purple-grad); background-size: 220% 220%;
+    animation: bluePurpleShift 16s ease-in-out infinite alternate;
+    border-color: rgba(165, 180, 252, .45);
+    color: #f5f7ff;
+    box-shadow: 0 24px 48px -24px rgba(43, 42, 122, .55);
+  }
+  /* relative (not static) on phone so the absolute vowel stage stays
+     contained inside the panel instead of escaping over the hero. */
+  @media (max-width: 900px) { .focus-panel { position: relative; top: auto; } }
+  /* Floating-vowels stage (from FP_Background.html), contained to this panel:
+     decoration only, behind the content, never intercepting the pointer. */
+  .vowel-stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+  .focus-panel > *:not(.vowel-stage) { position: relative; z-index: 1; }
+  .vowel {
+    position: absolute; left: 0; top: 0;
+    font-family: "Gentium Plus", "Noto Serif", Georgia, serif;
+    font-weight: 400; line-height: 1; white-space: nowrap;
+    user-select: none; -webkit-user-select: none;
+    pointer-events: none; will-change: transform, opacity;
+  }
+  .dissertation-label { margin: 0 0 10px; font-weight: 600; font-size: .95rem; color: #c7d2fe; }
+  .focus-panel h2 { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: 1.45rem; line-height: 1.3; color: #ffffff; }
+  .focus-panel h2::after { content: none; }
+  .trap { margin: 20px auto 6px; max-width: 340px; }
+  .trap svg { width: 100%; height: auto; display: block; }
+  .focus-panel .trap .frame { fill: none; stroke: rgba(226, 232, 255, .8); stroke-width: 1.4; }
+  .focus-panel .trap .pair { stroke: rgba(199, 210, 254, .55); stroke-width: 1.1; stroke-dasharray: 4 4; }
+  .focus-panel .trap .pt { fill: rgba(255, 255, 255, .16); stroke: #93c5fd; stroke-width: 1.6; }
+  .focus-panel .trap .pt2 { stroke: #d8b4fe; }
+  .focus-panel .trap .lbl { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 15px; fill: #ffffff; font-weight: 600; }
+  .focus-panel .trap .axis { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 9.5px; letter-spacing: .12em; fill: rgba(224, 231, 255, .85); text-transform: uppercase; }
+  .contrast-list { list-style: none; margin: 18px 0 0; padding: 18px 0 0; border-top: 1px solid rgba(255, 255, 255, .28); display: grid; gap: 10px; }
+  .contrast-list li { display: flex; align-items: baseline; gap: 14px; font-size: .98rem; }
+  .contrast-list .ipa { font-family: "IBM Plex Mono", ui-monospace, monospace; font-weight: 600; color: #bfdbfe; min-width: 92px; }
+  .contrast-list .what { color: rgba(238, 242, 255, .92); }
+  .try-fp-link {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-top: 20px; padding: 14px 16px; min-height: 52px;
+    border-top: 1px solid rgba(255, 255, 255, .28); border-radius: 0 0 10px 10px;
+    background: rgba(255, 255, 255, .10);
+    font-weight: 700; font-size: 1.02rem; color: #ffffff;
+    text-decoration: none; text-align: center;
+    transition: background .2s, color .2s;
+  }
+  .try-fp-link:hover, .try-fp-link:focus-visible { background: rgba(255, 255, 255, .20); text-decoration: underline; text-underline-offset: 3px; }
+  .try-fp-link:focus-visible { outline: 2px solid #bfdbfe; outline-offset: 2px; }
+
+  /* FP Portfolio sample: fills the whole page — no site header/nav and
+     no "Back to main page" bar inside it. One subtle back button sits in
+     the top-left corner, shown only on FP's main (circle-map) page;
+     the router hides it inside Intro / Mix Trials / Conclusion. */
+  body.fp-open { background: #0f0c29; padding-bottom: 0; overflow: hidden; }
+  body.fp-open .nav-shell, body.fp-open .scroll-progress { display: none; }
+  .fp-view {
+    position: relative; width: 100%; background: #0f0c29;
+    height: calc(100dvh - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+  }
+  .fp-frame-wrap { width: 100%; height: 100%; background: #0f0c29; }
+  .fp-frame { display: block; width: 100%; height: 100%; border: none; background: #0f0c29;
+    transition: opacity .35s ease; }
+  /* Entry: the frame fades in over the same dark ground once FP's record
+     transition is up — no white frame, no map flash, no nav flash. */
+  .fp-frame.is-entering { opacity: 0; }
+  @media (prefers-reduced-motion: reduce) { .fp-frame { transition: none; } }
+  .fp-back {
+    position: absolute; z-index: 10;
+    top: max(12px, env(safe-area-inset-top, 0px)); left: 14px;
+    display: inline-flex; align-items: center; gap: 2px;
+    min-height: 40px; padding: 8px 14px 8px 9px; border-radius: 999px;
+    font-size: .9rem; font-weight: 600; line-height: 1; text-decoration: none;
+    color: rgba(255, 255, 255, .88);
+    background: rgba(15, 12, 41, .42);
+    border: 1px solid rgba(255, 255, 255, .22);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    opacity: .8;
+    transition: opacity .25s ease, background .25s ease, visibility .25s;
+  }
+  .fp-back svg { width: 16px; height: 16px; }
+  .fp-back:hover, .fp-back:focus-visible { opacity: 1; background: rgba(15, 12, 41, .62); }
+  /* Hiding is instant (no fade-out): the button must never linger over
+     the record transition or any inside page. Only appearing fades. */
+  .fp-back.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
+  @media (prefers-reduced-motion: reduce) { .fp-back { transition: none; } }
+
+  /* Recipes: same full-page embedded view as FP — NO top bar at all
+     inside it (no site nav, no strip above the frame, and the recipe
+     page's own mobile topbar is hidden by dressRecipesFrame below).
+     Only the recipes sidebar + selected recipe, plus one subtle Back
+     button fixed at the top-left so it stays at the top while the
+     recipe scrolls underneath it. */
+  body.recipes-open { padding-bottom: 0; overflow: hidden; }
+  body.recipes-open .nav-shell, body.recipes-open .scroll-progress { display: none; }
+  .recipes-view {
+    position: relative; display: flex; flex-direction: column; width: 100%;
+    height: calc(100dvh - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background: #331a10;
+  }
+  @media (prefers-color-scheme: dark) { .recipes-view { background: #0f0906; } }
+  .recipes-back {
+    position: fixed; z-index: 20;
+    top: max(12px, env(safe-area-inset-top, 0px)); left: 14px;
+    display: inline-flex; align-items: center; gap: 2px;
+    min-height: 40px; padding: 8px 14px 8px 9px; border-radius: 999px;
+    font-size: .9rem; font-weight: 600; line-height: 1; text-decoration: none;
+    color: rgba(255, 246, 236, .92);
+    background: rgba(51, 26, 16, .55);
+    border: 1px solid rgba(255, 246, 236, .28);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    opacity: .88;
+    transition: opacity .25s ease, background .25s ease;
+  }
+  .recipes-back svg { width: 16px; height: 16px; }
+  .recipes-back:hover, .recipes-back:focus-visible { opacity: 1; background: rgba(51, 26, 16, .78); }
+  @media (prefers-reduced-motion: reduce) { .recipes-back { transition: none; } }
+  .recipes-frame { display: block; flex: 1 1 auto; width: 100%; min-height: 0; border: none; background: var(--bg); }
+
+  /* ---------- featured applications ---------- */
+  .apps-frame { margin-top: 30px; border-radius: 16px; padding: 1px; background: var(--line-strong); box-shadow: var(--shadow); position: relative; overflow: hidden; }
+  .apps-frame::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--grad); background-size: 200% 100%; animation: gradFlow 12s linear infinite;
+  }
+  .apps-inner { border-radius: 15px; padding: 32px; background: var(--surface); }
+  @media (max-width: 640px) { .apps-inner { padding: 22px 18px; } }
+  .apps-layout { display: block; }
+  .app-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 560px) { .app-grid { grid-template-columns: 1fr; } }
+  .app-card {
+    --ac: var(--accent);
+    display: block; text-decoration: none; padding: 24px 22px 22px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--line);
+    position: relative; overflow: hidden; text-align: left; width: 100%;
+    transition: border-color .25s, box-shadow .25s;
+    min-height: 44px;
+  }
+  .app-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--ac); transform: scaleX(0); transform-origin: left; transition: transform .35s ease;
+  }
+  a.app-card:hover, button.app-card:hover, div.app-card:hover { border-color: var(--ac); box-shadow: var(--shadow-lg); }
+  a.app-card:hover::before, button.app-card:hover::before, div.app-card:hover::before { transform: scaleX(1); }
+  .app-card .app-name { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: 1.45rem; line-height: 1.2; display: block; }
+  .app-card .app-desc { color: var(--muted); display: block; margin-top: 6px; font-size: .97rem; line-height: 1.55; }
+  .app-card .app-view { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-weight: 600; color: var(--ac); font-size: .93rem; }
+  .app-card .app-view svg { width: 15px; height: 15px; }
+  .ac-sky { --ac: #2563eb; }
+  .ac-violet { --ac: #6d4fc2; }
+  .ac-pink { --ac: #b03a5b; }
+  .ac-gold { --ac: #9a6b12; }
+  @media (prefers-color-scheme: dark) {
+    .ac-sky { --ac: #7aa5e8; } .ac-violet { --ac: #b49ae8; } .ac-pink { --ac: #e08aa5; } .ac-gold { --ac: #dcb25e; }
+  }
+
+  /* ---------- generic cards & expandables ---------- */
+  .card-list { display: flex; flex-direction: column; gap: 14px; }
+  .xcard {
+    border-radius: 12px; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    transition: border-color .25s, box-shadow .25s;
+  }
+  .xcard:hover { border-color: var(--line-strong); box-shadow: var(--shadow-lg); }
+  .xcard-head {
+    width: 100%; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+    text-align: left; padding: 22px 24px; min-height: 44px;
+  }
+  .xcard-head .t { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: 1.24rem; line-height: 1.32; display: block; white-space: pre-line; }
+  .xcard-head .s { color: var(--muted); display: block; margin-top: 5px; font-size: .96rem; line-height: 1.6; white-space: pre-line; }
+  .xcard-head .chev { width: 22px; height: 22px; flex-shrink: 0; margin-top: 4px; color: var(--faint); transition: transform .3s; }
+  .xcard-head .chev svg { width: 22px; height: 22px; display: block; }
+  .xcard-head[aria-expanded="true"] .chev { transform: rotate(180deg); }
+  .xcard-body { padding: 4px 24px 24px; }
+  .xcard-body p { margin: 0 0 14px; line-height: 1.75; }
+  .xcard-body p:last-child { margin-bottom: 0; }
+  .xcard-body h4 { font-family: "IBM Plex Serif", Georgia, serif; font-size: 1.06rem; margin: 20px 0 8px; }
+  .static-card { padding: 24px 26px; }
+  .static-card .t { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: 1.3rem; display: block; }
+  .static-card .s { color: var(--muted); display: block; margin-top: 5px; }
+
+  .doc-link {
+    display: inline-flex; align-items: center; gap: 9px; min-height: 46px;
+    padding: 10px 16px; border-radius: 9px; text-decoration: none; font-weight: 600; font-size: .96rem;
+    background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink);
+    transition: border-color .2s, color .2s, box-shadow .2s;
+  }
+  .doc-link svg { width: 16px; height: 16px; flex-shrink: 0; color: var(--accent); }
+  .doc-link:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow); }
+  .link-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+
+  /* references */
+  .ref { padding-left: 24px; text-indent: -24px; line-height: 1.9; margin: 0 0 18px; overflow-wrap: break-word; font-size: 1.01rem; }
+  .ref:last-child { margin-bottom: 0; }
+  .ref a { font-weight: 600; color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .ref a:hover { text-decoration: underline; }
+  .ref a svg { width: 14px; height: 14px; vertical-align: -2px; }
+  .refs-panel { padding: 28px 30px; }
+
+  /* presentations view (opened from the nav, not on the main page) */
+  .pres-view, .view { padding-top: 56px; padding-bottom: 96px; }
+  main.wrap { padding-bottom: 96px; }
+  .view > section.block { margin-top: 30px; }
+  .pres-view .pres-back, .view .view-back { margin-bottom: 30px; }
+  .ref a.pres-url { white-space: normal; overflow-wrap: anywhere; }
+  .pill-nav .nlinks a[aria-current="page"] { color: var(--ink); background: var(--surface-2); }
+  @media (max-width: 640px) { .refs-panel { padding: 22px 18px; } }
+
+  .area-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 26px; }
+  .area-card { padding: 22px; text-decoration: none; display: block; transition: border-color .25s, box-shadow .25s; }
+  .area-card:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); }
+  .area-card .t { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: 1.2rem; display: block; }
+  .area-card .s { color: var(--muted); display: block; margin-top: 5px; font-size: .95rem; line-height: 1.55; }
+
+  /* teaching squares */
+  .square-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 30px; }
+  .square-card {
+    aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 28px;
+  }
+  .square-card::before { transform: scaleX(1); }
+  .square-card .app-name { font-size: clamp(1.35rem, 2.4vw, 1.8rem); line-height: 1.3; }
+  @media (max-width: 820px) {
+    .square-grid { grid-template-columns: 1fr; }
+    .square-card { width: 100%; max-width: 360px; margin: 0 auto; }
+  }
+
+  .subblock { margin-top: 56px; scroll-margin-top: 96px; }
+
+  /* year blocks */
+  .year-label { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: 1.8rem; margin: 36px 0 16px; }
+  .year-label:first-of-type { margin-top: 8px; }
+
+  /* videos */
+  .video-player { padding: 20px; margin-bottom: 20px; }
+  .video-now { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: 1.18rem; margin: 0 0 14px; }
+  .video-frame { border-radius: 10px; overflow: hidden; background: #000; border: 1px solid var(--line); }
+  .video-frame iframe { width: 100%; aspect-ratio: 16/9; display: block; border: none; background: #000; }
+  .video-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+  .video-item {
+    display: flex; align-items: center; gap: 12px; text-align: left; width: 100%;
+    padding: 13px 15px; min-height: 52px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--line);
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .video-item:hover { border-color: var(--line-strong); box-shadow: var(--shadow); }
+  .video-item.active { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  .video-item svg { width: 20px; height: 20px; flex-shrink: 0; color: var(--accent); }
+  .video-item .vn { color: var(--faint); font-size: .78rem; font-weight: 600; display: block; font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; }
+  .video-item .vt { font-weight: 500; font-size: .97rem; line-height: 1.35; display: block; }
+
+  /* creative tiles */
+  .tile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 26px; }
+  .big-tile { padding: 26px; text-decoration: none; display: block; transition: border-color .25s, box-shadow .25s; }
+  .big-tile:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); }
+  .big-tile h3 { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: 1.5rem; }
+  .big-tile p { color: var(--muted); margin: 8px 0 0; line-height: 1.6; }
+  .big-tile .cta { display: inline-flex; align-items: center; gap: 5px; margin-top: 16px; font-weight: 600; font-size: .94rem; color: var(--accent); }
+  .big-tile .cta svg { width: 15px; height: 15px; }
+
+  .print-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 24px; }
+  .print-card { border-radius: 12px; overflow: hidden; padding: 0; }
+  .print-banner {
+    min-height: 110px; display: flex; align-items: flex-end; padding: 18px 20px;
+    font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: 1.3rem; line-height: 1.2; color: #fff;
+  }
+  .pb-1 { background: linear-gradient(130deg, #16406e, #2e5aa8); }
+  .pb-2 { background: linear-gradient(130deg, #3d2f66, #6d4fc2); }
+  .pb-3 { background: linear-gradient(130deg, #6e2440, #b03a5b); }
+  .pb-4 { background: linear-gradient(130deg, #6e5212, #9a6b12); }
+  .pb-5 { background: linear-gradient(130deg, #0d4a56, #0e7c86); }
+  .pb-6 { background: linear-gradient(130deg, #4a2340, #7a3a63); }
+  .print-body { padding: 18px 20px 20px; }
+  .print-body p { color: var(--muted); margin: 0; line-height: 1.6; font-size: .96rem; }
+  .print-body .detail { margin-top: 12px; color: var(--ink); }
+
+  /* work / cv panels */
+  .panel-pad { padding: 30px 32px; }
+  @media (max-width: 640px) { .panel-pad { padding: 24px 20px; } }
+  .panel-pad > p { font-size: 1.06rem; line-height: 1.85; margin: 0; }
+  .cv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 22px; }
+  .cv-card { padding: 24px; text-decoration: none; display: block; transition: border-color .25s, box-shadow .25s; }
+  .cv-card:hover { border-color: var(--accent); box-shadow: var(--shadow-lg); }
+  .cv-card .t { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; font-size: 1.5rem; display: block; }
+  .cv-card .s { color: var(--muted); display: block; margin-top: 6px; }
+
+  /* contact + footer */
+  .contact-panel { padding: 32px 30px; text-align: center; }
+  .contact-panel .chip-row { justify-content: center; margin-top: 6px; }
+  footer { margin-top: 96px; border-top: 1px solid var(--line); }
+  footer .inner {
+    max-width: 1140px; margin: 0 auto; padding: 26px 24px calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    color: var(--muted); font-size: .94rem;
+  }
+  footer .fname { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; color: var(--ink); }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .scroll-progress span, .grad-text, .section-title::after, .apps-frame::before,
+    .focus-panel, .photo-ring { animation: none; }
+    .rv { opacity: 1; transform: none; transition: none; }
+    .app-card::before, .xcard-head .chev { transition: none; }
+  }
+</style>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+<div class="nav-shell">
+  <nav class="pill-nav" aria-label="Main navigation">
+    <a class="brand grad-text" href="#top">Benjamin Godard</a>
+    <div class="nlinks">
+      <a href="#applications">Applications</a>
+      <a href="#research">Research</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#presentations">Presentations</a>
+      <a href="#cv">CV</a>
+      <a href="#creative">Creative</a>
+      <a href="#contact">Contact</a>
+      <a href="#recipes">Recipes</a>
+    </div>
+  </nav>
+</div>
+
+<main class="wrap" id="top">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="photo-ring"><img src="assetb64:assets/asset-01-c6470857.jpg.b64.txt" alt="Benjamin Godard portrait" width="224" height="224" /></div>
+        <h1 class="grad-text">Benjamin Godard</h1>
+        <p class="role">Applied Linguistics &amp; Technology</p>
+        <p class="role2">Teacher and Researcher at Iowa State University</p>
+        <p class="loc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg>Iowa State University</p>
+        <div class="glass intro-panel rv">
+          <p>Language teacher and pronunciation researcher. I study how perception training, technology, and AI can help learners perceive and produce L2 sounds more accurately.</p>
+        </div>
+        <div class="chip-row">
+          <a class="chip-link" href="assetb64:assets/asset-02-5852fc5a.pdf.b64.txt" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>CV</a>
+          <a class="chip-link" href="https://www.linkedin.com/in/benjamin-godard-09ab81381" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+          <a class="chip-link" href="https://engl.iastate.edu/profiles/benjamin-godard/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>ISU Profile</a>
+          <a class="chip-link" href="https://bengptai.lovable.app" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>BenGPT</a>
+        </div>
+      </div>
+      <!-- No scroll-reveal on this panel: the "Try the French Perception
+           training" link inside it must always be visible/operable. -->
+      <aside class="glass focus-panel" aria-label="Dissertation">
+        <div class="vowel-stage" id="vowelStage" aria-hidden="true"></div>
+        <p class="dissertation-label">Dissertation</p>
+        <h2>Effects of Perception-Only Training on the Perception and Production of L2 French Vowels Across Proficiency Levels</h2>
+        <div class="trap" aria-hidden="true">
+          <svg viewBox="0 0 300 196">
+            <polygon class="frame" points="62,34 238,34 214,186 86,186" />
+            <line class="pair" x1="80" y1="52" x2="220" y2="52" />
+            <line class="pair" x1="99" y1="106" x2="201" y2="106" />
+            <line class="pair" x1="113" y1="162" x2="187" y2="162" />
+            <circle class="pt" cx="80" cy="52" r="5" /><text class="lbl" x="58" y="57">y</text>
+            <circle class="pt" cx="220" cy="52" r="5" /><text class="lbl" x="232" y="57">u</text>
+            <circle class="pt pt2" cx="99" cy="106" r="5" /><text class="lbl" x="76" y="111">&#248;</text>
+            <circle class="pt pt2" cx="201" cy="106" r="5" /><text class="lbl" x="213" y="111">o</text>
+            <circle class="pt" cx="113" cy="162" r="5" /><text class="lbl" x="90" y="167">&#339;</text>
+            <circle class="pt" cx="187" cy="162" r="5" /><text class="lbl" x="199" y="167">&#596;</text>
+            <text class="axis" x="62" y="16">Front</text>
+            <text class="axis" x="206" y="16">Back</text>
+          </svg>
+        </div>
+        <ul class="contrast-list">
+          <li><span class="ipa">/y/ &#8211; /u/</span><span class="what">High rounded vowels</span></li>
+          <li><span class="ipa">/&#248;/ &#8211; /o/</span><span class="what">Close-mid rounded vowels</span></li>
+          <li><span class="ipa">/&#339;/ &#8211; /&#596;/</span><span class="what">Open-mid rounded vowels</span></li>
+        </ul>
+        <a class="try-fp-link" href="#fp-portfolio">Try the French Perception training &#8594;</a>
+      </aside>
+    </div>
+  </header>
+
+  <!-- ================= FEATURED APPLICATIONS ================= -->
+  <section class="block" id="applications" aria-labelledby="apps-heading">
+    <h2 class="section-title grad-text" id="apps-heading">Featured Applications</h2>
+    <div class="apps-frame">
+      <div class="apps-inner">
+        <div class="apps-layout">
+          <div class="app-grid">
+            <a class="app-card ac-sky" href="https://frenchperception.com" target="_blank" rel="noopener noreferrer"><span class="app-name">French Perception</span><span class="app-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+            <button class="app-card ac-violet" type="button" style="text-align:left;width:100%"><span class="app-name">English Perception</span><span class="app-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></button>
+            <a class="app-card ac-pink" href="https://bengptai.lovable.app" target="_blank" rel="noopener noreferrer"><span class="app-name">BenGPT</span><span class="app-desc">AI trained to your questions about me and my research interests.</span><span class="app-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+            <a class="app-card ac-gold" href="https://writingcourse.benjamingodard.com" target="_blank" rel="noopener noreferrer"><span class="app-name">Writing Course</span><span class="app-view">View <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= FP PORTFOLIO SAMPLE (full-page embedded view) ================= -->
+<div class="fp-view hidden" id="fpView">
+  <a class="fp-back is-hidden" id="fpBack" href="#top" aria-label="Back to main page" aria-hidden="true" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Back</a>
+  <div class="fp-frame-wrap">
+    <iframe class="fp-frame" id="fpFrame" title="French Perception training" data-src="assets/french-perception-4afa2917.html" allow="autoplay" loading="lazy"></iframe>
+  </div>
+</div>
+
+<!-- ================= RECIPES (full-page embedded view) ================= -->
+<div class="recipes-view hidden" id="recipesView">
+  <a class="recipes-back" href="#top" aria-label="Back to main page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Back</a>
+  <iframe class="recipes-frame" id="recipesFrame" title="Ben's Recipes" data-src="assets/ben-s-recipes-fa49716a.html"></iframe>
+</div>
+
+<!-- ================= NAV VIEWS (opened from the nav, not on the main page) ================= -->
+
+<div class="wrap view hidden" id="researchView">
+  <a class="doc-link view-back" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back to main page</a>
+  <!-- ================= RESEARCH ================= -->
+  <section class="block" id="research" aria-labelledby="research-heading">
+    <h2 class="section-title grad-text" id="research-heading">Research</h2>
+    <p class="section-desc">Publications, reviews, and ongoing research projects in applied linguistics.</p>
+
+    <div class="glass refs-panel rv" style="margin-top:26px" id="refsBox"></div>
+
+    <div class="area-grid">
+      <a class="glass area-card rv" href="#pronunciation"><span class="t">Pronunciation</span><span class="s">Critical reviews of pronunciation tools and technologies</span></a>
+      <a class="glass area-card rv" href="#corpus"><span class="t">Corpus Linguistics</span><span class="s">Research on language patterns using corpus-based methods</span></a>
+      <a class="glass area-card rv" href="#top"><span class="t">Dissertation</span><span class="s">Effects of Perception-Only Training on the Perception and Production of L2 French Vowels Across Proficiency Levels</span></a>
+      <a class="glass area-card rv" href="#presentations"><span class="t">Conference Presentations</span><span class="s">Academic posters and presentations</span></a>
+    </div>
+
+    <div class="subblock" id="pronunciation">
+      <h3 class="sub-title">Pronunciation</h3>
+      <p class="sub-desc">Critical reviews of pronunciation tools and technologies</p>
+      <div class="card-list">
+        <div class="xcard rv">
+          <div class="static-card">
+            <span class="t">Pronounce · Review</span>
+            <span class="s">February 2026 — Critical review of AI pronunciation support and pedagogical affordances.</span>
+            <div class="link-row">
+              <a class="doc-link" href="assetb64:assets/asset-05-febb828a.pdf.b64.txt" target="_blank" rel="noopener noreferrer" data-icon="file">Pronounce | Critical Review — Read the PDF version</a>
+            </div>
+          </div>
+        </div>
+        <div class="xcard rv">
+          <div class="static-card">
+            <span class="t">YouGlish · Review</span>
+            <span class="s">January 2025 — Evaluation of L2 pronunciation learning via YouGlish.</span>
+            <div class="link-row">
+              <a class="doc-link" href="assets/reviewing-youglish-for-pronunciation-learning-go-9147eed4.html" target="_blank" rel="noopener noreferrer" data-icon="news">YouGlish | Critical Review — Read the interactive web version</a>
+            </div>
+          </div>
+        </div>
+        <div class="xcard rv">
+          <div class="static-card">
+            <span class="t">GetPronounce.com · Review</span>
+            <span class="s">Software Review · February 2026</span>
+            <div class="link-row">
+              <a class="doc-link" href="assetb64:assets/asset-05-febb828a.pdf.b64.txt" target="_blank" rel="noopener noreferrer" data-icon="file">Official Version — View the original review (PDF)</a>
+              <a class="doc-link" href="assets/software-review-getpronounce-com-benjamin-godard-dbe9f164.html" target="_blank" rel="noopener noreferrer" data-icon="code">HTML Version — Read the interactive web version</a>
+            </div>
+          </div>
+        </div>
+        <div class="xcard rv">
+          <div class="static-card">
+            <span class="t">Acoustic analysis of L2-French vowel contrasts</span>
+            <span class="s">Master's Degree Research Paper | University of Northern Iowa | April 2023</span>
+            <div class="link-row">
+              <a class="doc-link" href="#masters" data-icon="arrow">Master's Paper</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subblock" id="corpus">
+      <h3 class="sub-title">Corpus Linguistics</h3>
+      <p class="sub-desc">Research on language patterns using corpus-based methods</p>
+      <div id="corpusBox"></div>
+      <div class="card-list" style="margin-top:26px">
+        <div class="xcard rv">
+          <button class="xcard-head" type="button" aria-expanded="false" data-xcard>
+            <span><span class="t">Diachronic Exploration of Song Lyrics</span><span class="s">Lexical Richness in Commercially Successful Song Lyrics</span></span>
+            <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="xcard-body hidden">
+            <p style="font-size:1.12rem;font-weight:600">A diachronic exploration of lexical richness in commercially successful song lyrics from 1956 to 2023</p>
+            <p style="color:var(--muted)">Benjamin Godard · Iowa State University · ENG/LING 517: Corpus Linguistics</p>
+            <div class="link-row">
+              <a class="doc-link" href="https://lyric-studies-showcase.lovable.app" target="_blank" rel="noopener noreferrer" data-icon="file">Diachronic Exploration of Song Lyrics — Read the manuscript</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="subblock" id="masters">
+      <h3 class="sub-title" style="font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.3">Acoustic Analysis of L2-French Vowel Contrasts Produced by Native Speakers of American English</h3>
+      <p class="sub-desc">Master's Degree Research Paper | University of Northern Iowa | 2023</p>
+      <div class="link-row" style="margin:0 0 30px">
+        <a class="doc-link" href="assetb64:assets/asset-08-f4ae68d3.pdf.b64.txt" target="_blank" rel="noopener noreferrer" data-icon="file">Research Paper — View the original research paper (PDF)</a>
+        <a class="doc-link" href="https://benjamingodard.com/__l5e/assets-v1/087f84c5-2915-4142-a85d-f0aac3b3c3c6/analyse-acoustique-vocaliques-francais.pdf" target="_blank" rel="noopener noreferrer" data-icon="file">Research Paper (French Version) — View the French version of the research paper (PDF)</a>
+      </div>
+      <h4 style="font-family:'IBM Plex Serif',system-ui,sans-serif;font-size:1.4rem;margin:0 0 16px">Video Series – Full Study Breakdown</h4>
+      <div class="glass video-player rv" id="videoPlayer" hidden>
+        <p class="video-now" id="videoNow"></p>
+        <div class="video-frame"><iframe id="videoFrame" title="" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      </div>
+      <div class="video-list" id="videoList"></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap view hidden" id="teachingView">
+  <a class="doc-link view-back" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back to main page</a>
+  <!-- ================= TEACHING ================= -->
+  <section class="block" id="teaching" aria-labelledby="teaching-heading">
+    <h2 class="section-title grad-text" id="teaching-heading">Teaching</h2>
+    <div class="square-grid">
+      <div class="app-card square-card ac-sky"><span class="app-name">Academic Writing</span></div>
+      <div class="app-card square-card ac-violet"><span class="app-name">French Perception Master Class</span></div>
+      <div class="app-card square-card ac-pink"><span class="app-name">English Perception Master Class (in progress)</span></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= PRESENTATIONS (separate view, opened from the nav) ================= -->
+<section class="wrap pres-view hidden" id="presentationsView" aria-labelledby="pres-heading">
+  <a class="doc-link pres-back" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back to main page</a>
+  <h2 class="section-title grad-text" id="pres-heading">Presentations</h2>
+  <div class="glass refs-panel" style="margin-top:26px">
+      <p class="ref">Litten, C., Lee, Y.-J., Amrullah, A. Z., Godard, B., &amp; Duris, M. (2026). Pedagogical implications of synchronous spoken communication with an AI agent (TSLL26-142). TSLL Conference, Iowa State University, Ames, IA.</p>
+      <p class="ref">Godard, B. (2026). Human or AI lyrics? Investigating the degree of resemblance between AI-generated lyrical content and human-written 80s rock lyrics. TSLL Conference, Iowa State University, Ames, IA.</p>
+      <p class="ref">Amrullah, A. Z., Duris, M., Godard, B., Lee, Y.-J., &amp; Litten, C. (2026, September 24–26). Same language, different partner: Fluency and anxiety in real-time spoken AI interaction [4th Artificial Intelligence Research in Applied Linguistics Conference (AIRiAL 2026), New York City, NY, United States]. Presented in person by Chris Litten.</p>
+      <p class="ref">Godard, B. (2026). Human or AI lyrics? Investigating the degree of resemblance between AI-generated lyrical content and human-written 80s rock lyrics [Poster presentation]. Ignite Conference, Iowa State University, Ames, IA.</p>
+      <p class="ref">Godard, B., Nguyen, D., &amp; Grundy, F. (2026, April 24). May the power of AI be with you: AI integration in corpus tools. Corpus Linguistics Research Group. Brown Bag Presentation, Iowa State University, Ames, IA.</p>
+      <p class="ref">Jiang, S., &amp; Godard, B. (2025). Annotation of text excerpts for target linguistic features (Case Study 3). TSLL Conference, Iowa State University.</p>
+      <p class="ref">Godard, B. (2025). The word “bitch” in song lyrics [Poster presentation]. Ignite Conference, Iowa State University, Ames, IA.</p>
+      <p class="ref">Godard, B., &amp; Zwanziger, E. (2022, June). Comprehensible questioning in French teacher talk. The Comprehensible Iowa Conference, Gilbert, IA.</p>
+      <p class="ref">Godard, B. (2023). Acoustic analysis of L2-French vowel contrasts produced by native speakers of American English. INSPIRE Student Research and Engagement Conference, University of Northern Iowa, Cedar Falls, IA. <a class="pres-url" href="https://scholarworks.uni.edu/csbsresearchconf/2023/all/83/" target="_blank" rel="noopener noreferrer">https://scholarworks.uni.edu/csbsresearchconf/2023/all/83/</a></p>
+  </div>
+</section>
+
+<div class="wrap view hidden" id="cvView">
+  <a class="doc-link view-back" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back to main page</a>
+  <!-- ================= CV ================= -->
+  <section class="block" id="cv" aria-labelledby="cv-heading">
+    <h2 class="section-title grad-text" id="cv-heading">Curriculum Vitae</h2>
+    <div class="glass panel-pad rv" style="margin-top:26px">
+      <p>Click on these links to access my CV and my LinkedIn profile</p>
+      <div class="cv-grid">
+        <a class="glass cv-card" href="assetb64:assets/asset-02-5852fc5a.pdf.b64.txt" target="_blank" rel="noopener noreferrer"><span class="t">Curriculum Vitae</span><span class="s">PDF version of my academic curriculum vitae</span></a>
+        <a class="glass cv-card" href="https://www.linkedin.com/in/benjamin-godard-09ab81381" target="_blank" rel="noopener noreferrer"><span class="t">LinkedIn Profile</span><span class="s">Connect on LinkedIn — Benjamin Godard</span></a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap view hidden" id="creativeView">
+  <a class="doc-link view-back" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back to main page</a>
+  <!-- ================= CREATIVE WORK ================= -->
+  <section class="block" id="creative" aria-labelledby="creative-heading">
+    <h2 class="section-title grad-text" id="creative-heading">Creative Work</h2>
+    <p class="section-desc">Explore projects spanning music, AI, and creative experimentation.</p>
+    <div class="tile-grid">
+      <a class="glass big-tile glow-sky rv" href="https://manofmystery.lovable.app" target="_blank" rel="noopener noreferrer">
+        <h3>Man Of Mystery</h3>
+        <p>Guitar performances and covers inspired by the sound of The Shadows.</p>
+        <span class="cta">Visit Man Of Mystery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+      </a>
+      <a class="glass big-tile glow-pink rv" href="#printing">
+        <h3>3D Printing Projects</h3>
+        <p>A collection of functional prints, prototypes, and artistic experiments.</p>
+        <span class="cta">View Projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></span>
+      </a>
+    </div>
+
+    <div class="subblock" id="printing">
+      <h3 class="sub-title">3D Printing Projects</h3>
+      <p class="sub-desc">A collection of functional prints, prototypes, and artistic experiments.</p>
+      <div class="print-grid" id="printGrid"></div>
+    </div>
+  </section>
+</div>
+
+<div class="wrap view hidden" id="contactView">
+  <a class="doc-link view-back" href="#top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>Back to main page</a>
+  <!-- ================= CONTACT ================= -->
+  <section class="block" id="contact" aria-labelledby="contact-heading">
+    <h2 class="section-title grad-text" id="contact-heading" style="text-align:center">Contact</h2>
+    <div class="glass contact-panel rv" style="margin-top:26px">
+      <div class="chip-row">
+        <a class="chip-link" href="assetb64:assets/asset-02-5852fc5a.pdf.b64.txt" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>CV</a>
+        <a class="chip-link" href="https://www.linkedin.com/in/benjamin-godard-09ab81381" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a>
+        <a class="chip-link" href="https://engl.iastate.edu/profiles/benjamin-godard/" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>ISU Profile</a>
+        <a class="chip-link" href="https://bengptai.lovable.app" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>BenGPT</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+/* ================= CONFIG: documents & images (verbatim from v1) ================= */
+const DOCS = {
+  cvPdf: "assetb64:assets/asset-02-5852fc5a.pdf.b64.txt",
+  ignitePosterPdf: "/papers/ignite-2026-poster.pdf",
+  antconcPptx: "/papers/AntConc_AI_Evaluation.pptx",
+  tsllPptx: "assetb64:assets/asset-09-a9393128.pptx.b64.txt",
+  inspirePdf: "assetb64:assets/asset-10-ff4b305f.pdf.b64.txt",
+  inspirePptx: "assetb64:assets/asset-11-ee0163ca.pptx.b64.txt",
+  bitchPosterJpg: "assetb64:assets/asset-12-3ce6bdf3.jpg.b64.txt",
+  bitchHtml: "assets/the-word-bitch-in-song-lyrics-ben-godard-iowa-st-eaeb7de4.html",
+  lyricsPdf: "assetb64:assets/asset-14-b20484db.pdf.b64.txt",
+  humanAiLyricsPdf: "assetb64:assets/asset-15-bcc6c664.pdf.b64.txt",
+  mastersPdf: "assetb64:assets/asset-08-f4ae68d3.pdf.b64.txt",
+  mastersFrPdf: "https://benjamingodard.com/__l5e/assets-v1/087f84c5-2915-4142-a85d-f0aac3b3c3c6/analyse-acoustique-vocaliques-francais.pdf",
+  acousticPdf: "https://benjamingodard.com/__l5e/assets-v1/191380c8-2e6e-4e68-98bd-da977389a634/Godard_Acoustic_Analysis_L2_French_Vowels_two-column.pdf",
+  youglishPdf: "https://benjamingodard.com/__l5e/assets-v1/942bfb54-b495-4d9b-9855-d1a2b6fd8c42/Godard_Review_of_YouGlish_v2.pdf",
+  pronouncePdf: "assetb64:assets/asset-05-febb828a.pdf.b64.txt",
+  pronounceHtmlV2: "assets/software-review-getpronounce-com-benjamin-godard-dbe9f164.html",
+  youglishHtml: "assets/reviewing-youglish-for-pronunciation-learning-go-9147eed4.html"
+};
+
+/* ================= ICONS ================= */
+const svgWrap = (inner) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
+const I = {
+  chevD: svgWrap('<path d="m6 9 6 6 6-6"/>'),
+  arrowUR: svgWrap('<path d="M7 7h10v10"/><path d="M7 17 17 7"/>'),
+  file: svgWrap('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>'),
+  image: svgWrap('<rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>'),
+  book: svgWrap('<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'),
+  download: svgWrap('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>'),
+  play: svgWrap('<circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/>'),
+  code: svgWrap('<polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>'),
+  news: svgWrap('<path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/>'),
+  chevR: svgWrap('<path d="m9 18 6-6-6-6"/>')
+};
+const ICONS = { file: I.file, image: I.image, book: I.book, download: I.download, play: I.play, code: I.code, news: I.news, arrow: I.arrowUR };
+document.querySelectorAll("[data-icon]").forEach((el) => {
+  const ic = ICONS[el.getAttribute("data-icon")];
+  if (ic) el.insertAdjacentHTML("afterbegin", ic);
+});
+
+/* ================= DATA (verbatim from v1) ================= */
+const REFERENCES = [
+  { title: "A Critical Evaluation of GenAI as a Research Assistant: Three Case Studies from Corpus Linguistics", html: 'Danis, N., Flinn, A., Godard, B., Gray, B., Jiang, S., Kraut, S., Grundy, F., Nguyen, D., Elliott, T., Kim, G.-J., Nuttall, C., &amp; Yang, J. (submitted). <em>A critical evaluation of GenAI as a research assistant: Three case studies from corpus linguistics</em>. In C. A. Chapelle, G. H. Beckett, &amp; B. E. Gray (Eds.), <em>Researching generative AI in applied linguistics</em>. Iowa State University Digital Press.', links: [] },
+  { title: "Investigating filled and silent pauses in human–AI interaction", html: 'Amrullah, A. Z., Duris, M., Godard, B., Lee, Y.-J., &amp; Litten, C. (in progress). Investigating filled and silent pauses in human–AI interaction.', links: [] },
+  { title: "Review of Pronounce", html: 'Godard, B. (2026). Review of Pronounce. Journal of Second Language Pronunciation. <a class="pres-url" href="https://doi.org/10.1075/jslp.25078.god" target="_blank" rel="noopener noreferrer">https://doi.org/10.1075/jslp.25078.god</a>', links: [] },
+  { title: "Review of YouGlish", html: 'Godard, B. (2025b). Review of YouGlish [unpublished]. Department of English, Iowa State University.', links: [{ label: "View", doc: "youglishPdf" }] },
+  { title: "Acoustic analysis of L2-French vowel contrasts", html: 'Godard, B. (2023). Acoustic analysis of L2-French vowel contrasts produced by native speakers of American English [unpublished]. Department of English, University of Northern Iowa, Cedar Fall.', links: [{ label: "View in English", doc: "acousticPdf" }, { label: "View in French", doc: "mastersFrPdf" }] }
+];
+
+const COURSES = [
+  { title: "Academic Writing for Non-Native Speakers | Intermediate Level", code: "Iowa State University | ENGL 1010B", year: "2026", slug: "academic-writing", external: "https://preview--engl1010b.lovable.app/" },
+  { title: "Academic Writing for  Non-Native Speakers | Graduate Students", code: "Iowa State University | ENGL 1010D", year: "2024 – current", slug: "academic-writing-graduate" },
+  { title: "Public Speaking Fundamentals", code: "Iowa State University | SPCM 2120", year: "2023", slug: "public-speaking" },
+  { title: "Advanced French Conversation", code: "University of Northern Iowa | FREN 2012", year: "2022", slug: "french-conversation" },
+  { title: "English as a Foreign Language Instructor", code: "CIEP (Cultural and Intensive English Program)", year: "2022", slug: "ciep-esl" }
+];
+const COURSE_DATA = {
+  "academic-writing": { title: "Academic Writing", code: "ENGL 1010B", level: "Undergraduate and Graduate Level", year: "2026",
+    description: "English for Non-Native Speakers is an academic English course designed to develop graduate students’ ability to communicate effectively in academic and professional contexts. The course focuses on producing discipline-specific writing across key genres such as emails, summaries, critical reviews, comparisons, and research-related texts, while also strengthening skills in clarity, organization, paraphrasing, summarizing, and citation practices. Students engage in structured writing tasks, in-class activities, and feedback-based revisions to improve accuracy and fluency in both written and spoken academic communication. The main objectives are to enhance students’ ability to produce clear and effective academic discourse, build independence as writers through the use of tools and strategies for self-editing, and develop confidence in communicating ideas within their academic fields." },
+  "academic-writing-graduate": { title: "Academic Writing for Graduate Students", code: "ENGL 1010D", year: "2024 – current",
+    description: "Academic English II is a graduate-level writing course designed to develop students' academic and professional communication skills in English. The course focuses on key academic genres such as research articles, abstracts, literature reviews, critiques, and methodology sections. Students engage in structured writing practice, collaborative activities, and technology-assisted learning, including the use of AI tools, to strengthen their ability to communicate effectively in academic contexts. Grammar and language accuracy are addressed as needed to support clear and effective expression.",
+    objective: "The primary objective of this course is to help graduate students develop the ability to produce clear, well-organized, and discipline-appropriate academic writing while improving their overall communicative competence. Students will learn to critically engage with academic sources, apply appropriate research and writing conventions (including APA style), and use digital tools to support writing, editing, and autonomous learning. By the end of the course, students will be able to communicate their ideas effectively in both written and oral academic formats." },
+  "public-speaking": { title: "Public Speaking Fundamentals", code: "SPCM 2120", year: "2023 - 2025",
+    description: "SpCm 2120: Public Speaking is a course designed to help students develop the skills needed to craft, organize, and deliver effective public speeches. Students learn to present speeches across multiple genres while strengthening their ability to critically analyze everyday communication, conduct research, and use evidence-based reasoning. The course emphasizes ethical communication, audience adaptation, and active listening, while also helping students build confidence and reduce public speaking anxiety. Through a combination of major and mini speeches, workshops, peer feedback, and self-assessments, students practice verbal and nonverbal delivery techniques, learn to use presentation aids effectively, and engage in reflective, process-oriented learning that supports long-term communication growth." },
+  "french-conversation": { title: "Advanced French Conversation", code: "FREN 2012", year: "2022",
+    description: "FREN 2012 is an advanced French speaking and conversation course focused on developing learners’ interactional competence and pronunciation skills. Taught at the University of Northern Iowa, the course is designed for high-intermediate to advanced undergraduate students and emphasizes authentic communication in spoken French. Instruction centers on guided conversation practice supported by podcasts, YouTube content, and other audio-visual media to expose students to contemporary, real-world language use. Through structured interactional activities, learners refine their fluency, pronunciation accuracy, and ability to engage in spontaneous, meaningful conversation in French." },
+  "ciep-esl": { title: "English as a Foreign Language Instructor", code: "CIEP (Cultural and Intensive English Program)", year: "2022", description: null }
+};
+
+const CORPUS_GROUPS = [
+  { year: "2026", items: [{ title: "Human-Written vs AI-generated Lyrics: Are they the same?", description: "Paper and Poster (Ignite Conference | Iowa State University | May 2026)", links: [{ label: "Poster", doc: "ignitePosterPdf", icon: "image" }, { label: "View Paper", doc: "humanAiLyricsPdf", icon: "file" }] }] },
+  { year: "2025", items: [{ title: "The Word Bitch in Song Lyrics", description: "Paper and Poster (Ignite Conference | Iowa State University | May 2025)", links: [{ label: "Poster", doc: "bitchPosterJpg", icon: "image" }, { label: "Summary Manuscript", doc: "bitchHtml", icon: "file" }] }] },
+  { year: "2024", items: [{ title: "Diachronic Exploration of Song Lyrics", description: "Lexical Richness in Commercially Successful Song Lyrics | Iowa State University | 2024", links: [{ label: "View Paper", doc: "lyricsPdf", icon: "file" }] }] }
+];
+
+const PRINT_PROJECTS = [
+  { id: "stratocaster-body", title: "Stratocaster Body", description: "A multi-part 3D printed Stratocaster-style guitar body build.", detail: "A multi-part 3D printing build of a Stratocaster-style guitar body. Below are video clips documenting the printing and assembly process." },
+  { id: "stratocaster-headstock", title: "Stratocaster Headstock", description: "A 3D printed Stratocaster headstock that doubles as a guitar pick holder.", detail: "A 3D printed Stratocaster-style headstock designed as a guitar pick holder." },
+  { id: "pick-station", title: "Pick Station", description: "A 3D printed organizer for guitar picks, capos, and bridge pins.", detail: "A 3D printed organizer that keeps guitar picks, capos, and bridge pins neatly arranged and ready to grab." },
+  { id: "vox-amp", title: "VOX Amp", description: "A miniature 3D printed VOX-style amp that doubles as a phone or pen holder.", detail: "A miniature 3D printed VOX-style amplifier that doubles as a phone or pen holder." },
+  { id: "vox-pick-holder", title: "VOX Amp Pick Holder", description: "A miniature 3D printed VOX-style amp designed to hold guitar picks.", detail: "A miniature 3D printed VOX-style amp designed to hold guitar picks." },
+  { id: "pen-holders", title: "Pen Holders", description: "3D printed ribbed desk organizers for pens and pencils.", detail: "A set of 3D printed ribbed desk organizers for pens and pencils." }
+];
+
+const VIDEOS = [
+  ["abstract-and-overview", "Abstract and Overview of the Study", "s3fSm2hTsKE"], ["introduction", "Introduction", "4ojDkYpCJdE"],
+  ["literature-review-introduction", "Literature Review | Introduction", "jjxPT7WE8wY"], ["factors-influencing-sla", "Factors Influencing SLA", "R96AQdMB5NU"],
+  ["perception-and-production-link", "Perception and Production Link", "WR1Q7EkVvrI"], ["l2-french-vowels", "L2 French Vowels", "2ghE7592xQI"],
+  ["pronunciation-instruction", "Pronunciation Instruction", "ctaGp8kR7Wc"], ["literature-review-summary", "Literature Review | Summary", "BRrao26OeDk"],
+  ["research-questions", "Research Questions", "jdA4eBuGTu8"], ["participants", "Participants", "a7qzO_FX5pE"],
+  ["stimuli", "Stimuli", "AzRyK87e8ZE"], ["vowel-selection", "Vowel Selection", "T89kUwUrZsw"],
+  ["data-collection-procedure", "Data Collection Procedure", "j8AC9Yrr14M"], ["data-analysis", "Data Analysis", "MEARqvDwVZM"],
+  ["measuring-vowel-quality", "Measuring Vowel Quality", "kNd9sRmeAeU"], ["result-section-introduction", "Result Section | Introduction", "fAUrPe9dLWE"],
+  ["vowel-y", "Vowel /y/", "nX0WRM69nS0"], ["vowel-u", "Vowel /u/", "Wu1vPn-v3eo"],
+  ["vowel-open-o", "Vowel /ɔ/", "F-Crd_6fwVo"], ["vowel-o", "Vowel /o/", "I0_39WVct7U"],
+  ["vowel-o-slash", "Vowel /ø/", "bxHyFMqOJwY"], ["vowel-oe", "Vowel /œ/", "pAJ_1PFtd5c"],
+  ["result-section-summary", "Result Section | Summary", "REHLWaRiaL4"], ["discussion", "Discussion", "cISeR1xyN1s"],
+  ["conclusion", "Conclusion", "P-N-p5vykCs"]
+];
+
+/* ================= expandable cards (delegated) ================= */
+function bindExpandables(scope) {
+  scope.querySelectorAll("[data-xcard]").forEach((btn) => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = "1";
+    btn.addEventListener("click", () => {
+      const body = btn.parentElement.querySelector(".xcard-body");
+      const open = body.classList.contains("hidden");
+      body.classList.toggle("hidden", !open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
+}
+
+/* ================= references ================= */
+document.getElementById("refsBox").innerHTML = REFERENCES.map((r) => {
+  const links = r.links.map((l) => `<a href="${DOCS[l.doc]}" target="_blank" rel="noopener noreferrer" aria-label="${l.label}: ${r.title}">${l.label} ${I.arrowUR}</a>`).join(" ");
+  return `<p class="ref">${r.html} ${links}</p>`;
+}).join("");
+
+/* ================= corpus groups ================= */
+document.getElementById("corpusBox").innerHTML = CORPUS_GROUPS.map((g) => {
+  const items = g.items.map((item) => {
+    const links = item.links.map((l) =>
+      `<a class="doc-link" href="${DOCS[l.doc]}" target="_blank" rel="noopener noreferrer">${l.icon === "image" ? I.image : I.file}${l.label}</a>`).join("");
+    return `<div class="xcard rv">
+      <button class="xcard-head" type="button" aria-expanded="false" data-xcard>
+        <span><span class="t">${item.title}</span><span class="s">${item.description}</span></span>
+        <span class="chev">${I.chevD}</span>
+      </button>
+      <div class="xcard-body hidden"><div class="link-row" style="margin-top:0">${links}</div></div>
+    </div>`;
+  }).join("");
+  return `<h4 class="year-label grad-text" style="font-size:1.5rem">${g.year}</h4><div class="card-list">${items}</div>`;
+}).join("");
+
+/* ================= master's paper videos (lazy single player) ================= */
+const videoList = document.getElementById("videoList");
+videoList.innerHTML = VIDEOS.map((v, i) =>
+  `<button class="video-item rv" type="button" data-video="${i}">${I.play}<span><span class="vn">Video ${i + 1}</span><span class="vt">${v[1]}</span></span></button>`).join("");
+const videoPlayer = document.getElementById("videoPlayer");
+const videoFrame = document.getElementById("videoFrame");
+const videoNow = document.getElementById("videoNow");
+videoList.querySelectorAll("[data-video]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const i = +btn.getAttribute("data-video");
+    const v = VIDEOS[i];
+    videoList.querySelectorAll(".video-item").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    videoNow.textContent = `Video ${i + 1} – ${v[1]}`;
+    videoFrame.src = `https://www.youtube.com/embed/${v[2]}`;
+    videoFrame.title = v[1];
+    videoPlayer.hidden = false;
+    videoPlayer.classList.add("in");
+    videoPlayer.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+});
+
+/* ================= 3D printing projects ================= */
+document.getElementById("printGrid").innerHTML = PRINT_PROJECTS.map((p, i) => `
+  <div class="xcard print-card rv">
+    <div class="print-banner pb-${(i % 6) + 1}">${p.title}</div>
+    <div class="print-body">
+      <p>${p.description}</p>
+      <div class="link-row"><button class="doc-link" type="button" data-print="${p.id}" aria-expanded="false">Details ${I.chevD}</button></div>
+      <p class="detail hidden" data-print-detail="${p.id}">${p.detail}</p>
+    </div>
+  </div>`).join("");
+document.querySelectorAll("[data-print]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const d = document.querySelector(`[data-print-detail="${btn.getAttribute("data-print")}"]`);
+    const open = d.classList.contains("hidden");
+    d.classList.toggle("hidden", !open);
+    btn.setAttribute("aria-expanded", String(open));
+  });
+});
+
+bindExpandables(document);
+
+/* ================= reveal on scroll ================= */
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+}, { threshold: 0.05, rootMargin: "0px 0px 12% 0px" });
+document.querySelectorAll(".rv").forEach((el) => io.observe(el));
+/* Failsafe: content must never stay hidden if reveal triggers are missed
+   (no-scroll captures, print, webviews that don't fire IO on time). */
+setTimeout(() => {
+  document.querySelectorAll(".rv:not(.in)").forEach((el) => el.classList.add("in"));
+}, 1400);
+</script>
+
+<script>
+/* Nav sections live in their own views, not on the main page (Featured
+   Applications is the exception and stays on the main page). Clicking a
+   nav item opens its view; sub-anchors inside a view (Pronunciation,
+   Corpus, Master's paper, 3D Printing) open that view at the sub-section;
+   Back / brand / Applications return to the main page. */
+(function () {
+  var home = document.getElementById("top");
+  var VIEWS = {
+    research: "researchView", pronunciation: "researchView",
+    corpus: "researchView", masters: "researchView",
+    teaching: "teachingView", presentations: "presentationsView",
+    cv: "cvView", creative: "creativeView", printing: "creativeView",
+    contact: "contactView", "fp-portfolio": "fpView",
+    recipes: "recipesView"
+  };
+  var TITLES = {
+    researchView: "Research", teachingView: "Teaching",
+    presentationsView: "Presentations", cvView: "CV",
+    creativeView: "Creative", contactView: "Contact",
+    fpView: "French Perception training", recipesView: "Recipes"
+  };
+  var NAV_FOR = {
+    researchView: "research", teachingView: "teaching",
+    presentationsView: "presentations", cvView: "cv",
+    creativeView: "creative", contactView: "contact", fpView: "",
+    recipesView: "recipes"
+  };
+  var viewEls = {};
+  Object.keys(TITLES).forEach(function (id) { viewEls[id] = document.getElementById(id); });
+  if (!home) return;
+  /* FP sample: the subtle top-left back button is visible ONLY on FP's
+     main (circle-map) page — never during loading, the entry record
+     transition, the circle-1 fade, Intro, Mix Trials, the end page,
+     Conclusion, or the
+     sidebar. It therefore defaults HIDDEN and appears only once the
+     map is positively confirmed.
+     Confirmation comes from FP itself: the embedded copy posts
+     {type:"fp-portfolio-state", onMap} to its parent on every state
+     change (and answers state requests), which works even when this
+     page cannot read the iframe directly — a sandboxed shell or a
+     standalone export inlining FP as a data:/srcdoc document makes
+     contentDocument inaccessible, and the old "assume visible while
+     loading" fallback then left the button up everywhere. When the
+     iframe IS readable, the same predicate is also checked directly. */
+  var fpBack = document.getElementById("fpBack");
+  var fpObserver = null;
+  var fpLastReport = 0; /* last postMessage confirmation from FP */
+  var fpEntryPending = false; /* record transition into FP in progress */
+  var fpEntryPlayAt = 0; /* when the entry transition was requested */
+  function setFpBackVisible(visible) {
+    if (!fpBack) return;
+    /* Never over the entry record transition, even if an inlined FP
+       copy was already sitting on its map when "Try" was clicked. */
+    if (visible && (fpEntryPending
+        || !document.body.classList.contains("fp-open"))) visible = false;
+    fpBack.classList.toggle("is-hidden", !visible);
+    fpBack.setAttribute("aria-hidden", String(!visible));
+    fpBack.tabIndex = visible ? 0 : -1;
+    if (!visible && document.activeElement === fpBack) fpBack.blur();
+  }
+  function fpDocOnMap(doc) {
+    var map = doc.getElementById("page-map");
+    if (!map) return null; /* not FP (yet): no verdict */
+    var splash = doc.getElementById("fpSplash");
+    var fade = doc.getElementById("fpFade");
+    var kiss = doc.getElementById("kissOverlay");
+    var bar = doc.getElementById("fpBar");
+    var side = doc.getElementById("fpSide");
+    return map.classList.contains("active")
+      && (!splash || splash.hidden)
+      && (!fade || !fade.classList.contains("on"))
+      && (!kiss || kiss.hidden)
+      && (!bar || bar.hidden)
+      && (!side || side.classList.contains("closed"));
+  }
+  /* Returns true when the iframe was readable (verdict applied). */
+  function syncFpBackDirect() {
+    var frame = document.getElementById("fpFrame");
+    var doc = null;
+    try { doc = frame && frame.contentDocument; } catch (e) { doc = null; }
+    if (!doc) return false;
+    var onMap = fpDocOnMap(doc);
+    if (onMap === null) return false;
+    setFpBackVisible(onMap);
+    return true;
+  }
+  function requestFpState() {
+    var frame = document.getElementById("fpFrame");
+    try {
+      if (frame && frame.contentWindow)
+        frame.contentWindow.postMessage({ type: "fp-portfolio-state-request" }, "*");
+    } catch (e) {}
+  }
+  /* Entry transition: "Try the French Perception training" plays FP's
+     record transition (wink mid-transition, music) and lands on its
+     main page. The frame stays faded out over the dark ground until
+     FP confirms the record is up, then fades in — no flash of the
+     site nav, the map, or a white frame. Exports that inline FP (no
+     #fp-enter URL) get the same transition via postMessage on load. */
+  function endFpEntry() {
+    fpEntryPending = false;
+    var frame = document.getElementById("fpFrame");
+    if (frame) frame.classList.remove("is-entering");
+  }
+  function requestFpEntry() {
+    var frame = document.getElementById("fpFrame");
+    if (!fpEntryPlayAt) fpEntryPlayAt = Date.now();
+    try {
+      if (frame && frame.contentWindow)
+        frame.contentWindow.postMessage({ type: "fp-play-enter-transition" }, "*");
+    } catch (e) {}
+  }
+  window.addEventListener("message", function (e) {
+    var frame = document.getElementById("fpFrame");
+    if (!frame || e.source !== frame.contentWindow) return;
+    var d = e.data;
+    if (!d || d.type !== "fp-portfolio-state" || typeof d.onMap !== "boolean") return;
+    fpLastReport = Date.now();
+    setFpBackVisible(d.onMap);
+    if (fpEntryPending && (d.splash
+        || (d.onMap && fpEntryPlayAt && Date.now() - fpEntryPlayAt > 1200)))
+      endFpEntry();
+  });
+  function watchFpFrame() {
+    var frame = document.getElementById("fpFrame");
+    if (!frame) return;
+    if (fpObserver) { fpObserver.disconnect(); fpObserver = null; }
+    var doc = null;
+    try { doc = frame.contentDocument; } catch (e) { doc = null; }
+    if (doc && doc.body && window.MutationObserver) {
+      fpObserver = new MutationObserver(function () { syncFpBackDirect(); });
+      fpObserver.observe(doc.documentElement, {
+        attributes: true, subtree: true, attributeFilter: ["class", "hidden"]
+      });
+    }
+    if (!syncFpBackDirect()) requestFpState();
+    if (fpEntryPending) requestFpEntry();
+  }
+  (function () {
+    var frame = document.getElementById("fpFrame");
+    if (frame) frame.addEventListener("load", watchFpFrame);
+    /* Belt and braces while FP is open: re-check / re-ask a few times a
+       second, and fail closed if FP stops confirming its state (e.g.
+       an export whose embedded copy never reports) rather than leaving
+       the button up inside a circle. */
+    setInterval(function () {
+      if (!document.body.classList.contains("fp-open")) return;
+      /* Fail-open: never leave the entry frame blank if FP's transition
+         report never arrives. */
+      if (fpEntryPending && fpEntryPlayAt && Date.now() - fpEntryPlayAt > 3500)
+        endFpEntry();
+      /* Retry until FP confirms the record is up (a request sent before
+         an inlined copy finished loading would otherwise be lost; FP
+         ignores repeats once the transition has started). */
+      else if (fpEntryPending) requestFpEntry();
+      if (syncFpBackDirect()) return;
+      requestFpState();
+      if (Date.now() - fpLastReport > 1600) setFpBackVisible(false);
+    }, 400);
+  })();
+  /* Recipes embed dressing (same-origin frame, asset untouched):
+     no top bar inside Recipes — hide the recipe page's own mobile
+     topbar, keep its sidebar visible as a slim column on phone
+     (instead of a drawer only that topbar could open), and clear
+     space at the sidebar's top for the fixed Back button. */
+  function dressRecipesFrame() {
+    var frame = document.getElementById("recipesFrame");
+    var doc = null;
+    try { doc = frame && frame.contentDocument; } catch (e) { doc = null; }
+    if (!doc || !doc.head || doc.getElementById("recipes-embed-style")) return;
+    var style = doc.createElement("style");
+    style.id = "recipes-embed-style";
+    style.textContent =
+      ".topbar{display:none!important}" +
+      ".sidebar{padding-top:78px}" +
+      "@media (max-width:860px){" +
+        ".layout{display:grid;grid-template-columns:150px minmax(0,1fr);align-items:start;min-height:100dvh}" +
+        ".sidebar{position:sticky;top:0;left:auto;bottom:auto;width:auto;height:100dvh;" +
+          "display:block;transform:none;box-shadow:none;padding:78px 12px 24px}" +
+        ".sidebar h1{font-size:1.4rem;padding-right:0}" +
+        ".sidebar .lede{font-size:.84rem;line-height:1.45}" +
+        ".close-btn{display:none!important}.backdrop{display:none!important}" +
+        ".recipe-link{flex-direction:column;align-items:flex-start;gap:7px;padding:9px}" +
+        ".recipe-link img{width:100%;height:54px}" +
+        ".wrap{padding:0 14px 48px}" +
+      "}";
+    doc.head.appendChild(style);
+  }
+  function loadRecipesFrame() {
+    var frame = document.getElementById("recipesFrame");
+    if (frame && !frame.getAttribute("src") && frame.getAttribute("data-src"))
+      frame.setAttribute("src", frame.getAttribute("data-src"));
+  }
+  (function () {
+    var frame = document.getElementById("recipesFrame");
+    if (frame) frame.addEventListener("load", dressRecipesFrame);
+    /* The recipes embed is ~2 MB: loading it only on click left a
+       blank white page that read as "leads nowhere". Preload it on
+       intent (hover/focus/touch on the Recipes nav link) and, failing
+       that, once the main page is idle, so the click opens instantly. */
+    document.querySelectorAll('.pill-nav .nlinks a[href="#recipes"]').forEach(function (a) {
+      ["mouseenter", "focus", "touchstart"].forEach(function (ev) {
+        a.addEventListener(ev, loadRecipesFrame, { passive: true });
+      });
+    });
+    if (window.requestIdleCallback) requestIdleCallback(loadRecipesFrame, { timeout: 4000 });
+    else setTimeout(loadRecipesFrame, 2500);
+  })();
+  var current = null; /* view id, "home", or null before first route */
+  var scrollToken = 0;
+  var pinTimer = null;
+  function stopPin() {
+    scrollToken++;
+    if (pinTimer) { clearInterval(pinTimer); pinTimer = null; }
+    document.documentElement.style.scrollBehavior = "";
+  }
+  /* A deliberate scroll from the reader always wins over the pin below. */
+  ["wheel", "touchstart", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, stopPin, { passive: true });
+  });
+  function instantScroll(el) {
+    /* Pin the landing position briefly: a smooth anchor scroll started by
+       the previous click (e.g. Applications) otherwise keeps running and
+       drags the freshly opened view away from its top. */
+    stopPin();
+    var token = scrollToken;
+    var y = el ? Math.max(0, el.getBoundingClientRect().top + window.pageYOffset - 96) : 0;
+    var root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    function jump() {
+      try { window.scrollTo({ top: y, left: 0, behavior: "instant" }); }
+      catch (e) { window.scrollTo(0, y); }
+    }
+    jump();
+    var ticks = 0;
+    pinTimer = setInterval(function () {
+      if (token !== scrollToken || ++ticks > 20) { stopPin(); return; }
+      if (Math.abs(window.pageYOffset - y) > 1) jump();
+    }, 50);
+  }
+  function route() {
+    var id = location.hash.slice(1);
+    var viewId = VIEWS[id] || null;
+    var target = viewId ? viewId : "home";
+    var switched = current !== target;
+    Object.keys(viewEls).forEach(function (vid) {
+      if (viewEls[vid]) viewEls[vid].classList.toggle("hidden", vid !== viewId);
+    });
+    home.classList.toggle("hidden", !!viewId);
+    /* Inside the FP sample the site header/nav goes away entirely. */
+    document.body.classList.toggle("fp-open", viewId === "fpView");
+    /* Same inside Recipes: full-page embedded view, back button only. */
+    document.body.classList.toggle("recipes-open", viewId === "recipesView");
+    /* Preloaded on idle/intent (above), then kept so the chosen recipe
+       and any running timer survive a trip back to the main page. */
+    if (viewId === "recipesView") { loadRecipesFrame(); dressRecipesFrame(); }
+    var fpFrame = document.getElementById("fpFrame");
+    if (fpFrame) {
+      if (viewId === "fpView") {
+        /* Back hidden until FP confirms its main page — never shown over
+           loading or the entry record transition. Entering plays that
+           transition (wink + music) and lands on the main page: the
+           frame starts faded out over the dark ground and fades in
+           once the record is up, so nothing flashes. */
+        if (switched) {
+          fpLastReport = 0;
+          fpEntryPending = true;
+          fpEntryPlayAt = 0;
+          fpFrame.classList.add("is-entering");
+          setFpBackVisible(false);
+        }
+        if (!fpFrame.getAttribute("src") && !fpFrame.getAttribute("srcdoc")
+            && fpFrame.getAttribute("data-src")) {
+          var fpSrc = fpFrame.getAttribute("data-src");
+          if (fpSrc.indexOf("#") === -1) fpSrc += "#fp-enter";
+          fpFrame.setAttribute("src", fpSrc);
+        } else if (switched) {
+          syncFpBackDirect();
+          requestFpEntry();
+        }
+      } else {
+        endFpEntry();
+        setFpBackVisible(false);
+        if (fpFrame.getAttribute("src")) {
+          fpFrame.removeAttribute("src"); /* unloads FP, stopping its audio */
+        }
+      }
+    }
+    document.querySelectorAll(".pill-nav .nlinks a").forEach(function (a) {
+      var href = a.getAttribute("href").slice(1);
+      var active = viewId ? NAV_FOR[viewId] === href : href === id;
+      if (active) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    document.title = viewId ? TITLES[viewId] + " \u2014 Benjamin Godard" : "Benjamin Godard";
+    if (switched) {
+      /* landing in a different view/page: position instantly; same-view
+         anchor clicks keep the browser's smooth scroll */
+      var el = id && id !== "top" && NAV_FOR[viewId] !== id
+        ? document.getElementById(id) : null;
+      instantScroll(el);
+    }
+    current = target;
+  }
+  /* View switches are routed by hand so the browser never starts its own
+     smooth fragment scroll into the freshly opened view; same-view
+     anchors keep the native smooth scroll. */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute("href").slice(1);
+    var target = VIEWS[id] || "home";
+    if (target === current) return;
+    e.preventDefault();
+    history.pushState(null, "", "#" + id);
+    route();
+  });
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+
+<script>
+/* Scroll progress: the gradient bar tracks reading position */
+(function () {
+  var bar = document.getElementById("scrollBar");
+  if (!bar) return;
+  var ticking = false;
+  function update() {
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + "%";
+    ticking = false;
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  update();
+})();
+</script>
+
+<script>
+/* Floating French vowels (from FP_Background.html), contained to the
+   dissertation panel: same symbols, shuffled deck, levitation, sway,
+   pointer breeze and edge wrapping, scaled down and kept faint so the
+   panel text stays readable. Decoration only — pointer-events: none. */
+(function () {
+  "use strict";
+  var SYMBOLS = ["i","y","u","e","ø","o","ɛ","œ","ɔ","a","ə","ɑ","ɛ̃","ɑ̃","ɔ̃","œ̃"];
+  /* Light tints so the vowels stay visible on the blue-purple gradient. */
+  var COLORS = ["#93c5fd","#a5b4fc","#c4b5fd","#f0abfc","#7dd3fc"];
+
+  var stage = document.getElementById("vowelStage");
+  if (!stage) return;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var W = stage.clientWidth, H = stage.clientHeight;
+  var items = [];
+  var last = null, raf = null;
+
+  var pointer = { x: -9999, y: -9999, vx: 0, vy: 0, active: false };
+  window.addEventListener("pointermove", function (e) {
+    var r = stage.getBoundingClientRect();
+    var x = e.clientX - r.left, y = e.clientY - r.top;
+    if (pointer.active) {
+      pointer.vx = x - pointer.x;
+      pointer.vy = y - pointer.y;
+    }
+    pointer.x = x;
+    pointer.y = y;
+    pointer.active = true;
+  }, { passive: true });
+  window.addEventListener("pointerleave", function () { pointer.active = false; });
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  function shuffledSymbols() {
+    var deck = SYMBOLS.slice();
+    for (var i = deck.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = deck[i]; deck[i] = deck[j]; deck[j] = tmp;
+    }
+    return deck;
+  }
+  var deck = shuffledSymbols();
+  var deckIdx = 0;
+  function nextSymbol() {
+    if (deckIdx >= deck.length) { deck = shuffledSymbols(); deckIdx = 0; }
+    return deck[deckIdx++];
+  }
+
+  function makeItem() {
+    var el = document.createElement("span");
+    el.className = "vowel";
+    var symbol = nextSymbol();
+    el.textContent = symbol;
+    el.setAttribute("aria-hidden", "true");
+    var depth = Math.random();
+    var size = Math.round(15 + depth * depth * 46 + rand(0, 8));
+    el.style.fontSize = size + "px";
+    el.style.color = pick(COLORS);
+    var baseOpacity = 0.08 + depth * 0.16;
+    el.style.opacity = baseOpacity.toFixed(3);
+    if (depth < 0.4) el.style.filter = "blur(" + (1.4 - depth * 2.2).toFixed(1) + "px)";
+    else if (depth < 0.6) el.style.filter = "blur(0.5px)";
+    stage.appendChild(el);
+    return {
+      el: el,
+      symbol: symbol,
+      x: rand(0, Math.max(1, W - 40)),
+      y: rand(0, Math.max(1, H - 40)),
+      vx: rand(-3, 3),
+      vy: rand(-11, -4),
+      size: size,
+      baseOpacity: baseOpacity,
+      phase: rand(0, Math.PI * 2),
+      sway: rand(14, 34),
+      swaySpeed: rand(0.35, 0.8),
+      rot: rand(-14, 14),
+      rotV: rand(-2.4, 2.4),
+      pulse: rand(0.4, 0.9),
+      breezeX: 0,
+      breezeY: 0
+    };
+  }
+
+  function build(count) {
+    while (items.length > count) {
+      var it = items.pop();
+      if (it && it.el.parentNode) it.el.parentNode.removeChild(it.el);
+    }
+    while (items.length < count) items.push(makeItem());
+  }
+
+  function countForPanel() {
+    var n = Math.round((W * H) / 14000);
+    if (n < 16) n = 16;
+    if (n > 28) n = 28;
+    return n;
+  }
+
+  function layoutStatic() {
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      it.el.style.transform = "translate(" + it.x.toFixed(1) + "px," + it.y.toFixed(1) + "px) rotate(" + it.rot.toFixed(1) + "deg)";
+    }
+  }
+
+  function step(now) {
+    if (!last) last = now;
+    var dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    var t = now / 1000;
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var swayX = Math.sin(t * it.swaySpeed + it.phase) * it.sway;
+      if (pointer.active) {
+        var dx = (it.x + it.size / 2) - pointer.x;
+        var dy = (it.y + it.size / 2) - pointer.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        var R = 190;
+        if (dist < R && dist > 0.01) {
+          var f = (1 - dist / R) * 2.6;
+          it.breezeX += (dx / dist) * f * 60 * dt + pointer.vx * f * dt * 6;
+          it.breezeY += (dy / dist) * f * 60 * dt + pointer.vy * f * dt * 6;
+        }
+      }
+      it.breezeX *= 0.94;
+      it.breezeY *= 0.94;
+      it.x += (it.vx + swayX * 0.35 + it.breezeX) * dt;
+      it.y += (it.vy + it.breezeY) * dt;
+      it.rot += it.rotV * dt;
+      var m = it.size + 40;
+      if (it.y < -m) { it.y = H + 10; it.x = rand(0, Math.max(1, W - 40)); }
+      if (it.y > H + m) { it.y = -10; }
+      if (it.x < -m) it.x = W + 10;
+      if (it.x > W + m) it.x = -10;
+      var breathe = 0.9 + 0.1 * Math.sin(t * it.pulse + it.phase);
+      it.el.style.opacity = (it.baseOpacity * breathe).toFixed(3);
+      it.el.style.transform = "translate(" + it.x.toFixed(1) + "px," + it.y.toFixed(1) + "px) rotate(" + it.rot.toFixed(1) + "deg)";
+    }
+    raf = requestAnimationFrame(step);
+  }
+
+  function onResize() {
+    W = stage.clientWidth; H = stage.clientHeight;
+    build(countForPanel());
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      if (it.x > W) it.x = rand(0, Math.max(1, W - 40));
+      if (it.y > H) it.y = rand(0, Math.max(1, H - 40));
+    }
+    if (reduced) layoutStatic();
+  }
+  window.addEventListener("resize", onResize);
+  if (window.ResizeObserver) new ResizeObserver(onResize).observe(stage);
+
+  build(countForPanel());
+  layoutStatic();
+  if (!reduced) raf = requestAnimationFrame(step);
+})();
+</script>
+<script>
+/* GitHub Pages build: binary assets stored as base64 text, loaded on demand */
+(function(){
+  var cache={};
+  function load(path){
+    if(!cache[path]) cache[path]=fetch(path).then(function(r){return r.text();});
+    return cache[path];
+  }
+  function fixImg(img){
+    var src=img.getAttribute('src')||'';
+    if(src.indexOf('assetb64:')===0){ img.removeAttribute('src'); load(src.slice(9)).then(function(d){img.src=d;}); }
+  }
+  function scan(root){ (root.querySelectorAll?root.querySelectorAll('img'):[]).forEach(fixImg); }
+  scan(document);
+  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.tagName==='IMG')fixImg(n);scan(n);}});});}).observe(document.body,{childList:true,subtree:true});
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="assetb64:"]'):null;
+    if(!a) return;
+    e.preventDefault();
+    var path=a.getAttribute('href').slice(9);
+    var win=window.open('','_blank');
+    load(path).then(function(d){
+      var mime=(d.match(/^data:([^;,]+)/)||[])[1]||'application/octet-stream';
+      if(mime==='application/octet-stream'){
+        if(path.indexOf('.pdf.')>-1)mime='application/pdf';
+        else if(path.indexOf('.jpg.')>-1)mime='image/jpeg';
+        else if(path.indexOf('.pptx.')>-1)mime='application/vnd.openxmlformats-officedocument.presentationml.presentation';
+      }
+      var b64=d.split(',')[1]||'', bin=atob(b64), arr=new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+      var url=URL.createObjectURL(new Blob([arr],{type:mime}));
+      if(win)win.location=url; else window.location=url;
+    }).catch(function(){ if(win)win.close(); });
+  },true);
+})();
+</script>
+</body>
+</html>
