@@ -501,6 +501,74 @@
   }
   footer .fname { font-family: "IBM Plex Serif", Georgia, serif; font-weight: 600; color: var(--ink); }
 
+
+  /* ---------- main page: French Perception living background ---------- */
+  /* Full-bleed below the (unchanged) top bar: purplish / reddish / bluish
+     FP gradient in slow motion, floating vowels across the whole page. */
+  @keyframes fpMainShift {
+    0% { background-position: 0% 35%; }
+    50% { background-position: 100% 65%; }
+    100% { background-position: 0% 35%; }
+  }
+  main#top {
+    position: relative; isolation: isolate; overflow: hidden;
+    max-width: none; width: 100%;
+    padding-left: max(24px, calc((100vw - 1140px) / 2 + 24px));
+    padding-right: max(24px, calc((100vw - 1140px) / 2 + 24px));
+    padding-bottom: 110px;
+    color: #f5f7ff;
+    background:
+      radial-gradient(1100px 620px at 12% -5%, rgba(56, 189, 248, .38), transparent 62%),
+      radial-gradient(950px 640px at 88% 8%, rgba(244, 114, 182, .34), transparent 64%),
+      radial-gradient(900px 700px at 55% 105%, rgba(168, 85, 247, .36), transparent 66%),
+      linear-gradient(125deg, #0f0c29 0%, #1e1b4b 20%, #4a044e 40%, #831843 58%, #3b0764 76%, #0c2d5e 92%, #0f0c29 100%);
+    background-size: 180% 180%, 180% 180%, 180% 180%, 240% 240%;
+    animation: fpMainShift 26s ease-in-out infinite;
+  }
+  main#top > *:not(.main-vowel-stage) { position: relative; z-index: 1; }
+  .main-vowel-stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  main#top h1.grad-text {
+    background: linear-gradient(90deg, #7dd3fc, #c4b5fd, #f9a8d4, #7dd3fc);
+    background-size: 200% 100%;
+    -webkit-background-clip: text; background-clip: text;
+  }
+  main#top h2.section-title { color: #ffffff; }
+  main#top .section-title::after {
+    background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6, #38bdf8);
+    background-size: 200% 100%;
+  }
+  main#top .role2, main#top .loc { color: rgba(226, 232, 255, .88); }
+  main#top .loc svg { color: #7dd3fc; }
+  main#top .intro-panel, main#top .chip-link, main#top .apps-inner, main#top .app-card {
+    background: rgba(15, 12, 41, .52);
+    border-color: rgba(199, 210, 254, .34);
+    color: #f5f7ff;
+    backdrop-filter: blur(10px) saturate(140%); -webkit-backdrop-filter: blur(10px) saturate(140%);
+    box-shadow: 0 24px 48px -28px rgba(0, 0, 0, .75);
+  }
+  main#top .chip-link svg { color: #7dd3fc; }
+  main#top .chip-link:hover { border-color: #f0abfc; color: #ffffff; }
+  main#top .apps-frame { background: rgba(199, 210, 254, .34); }
+  main#top .app-card .app-desc { color: rgba(226, 232, 255, .84); }
+  main#top .ac-sky { --ac: #7dd3fc; }
+  main#top .ac-violet { --ac: #c4b5fd; }
+  main#top .ac-pink { --ac: #f9a8d4; }
+  main#top .ac-gold { --ac: #fcd34d; }
+  /* Dissertation rectangle: deliberately NOT the page gradient — deep
+     teal-slate glass with a cyan contour, so it reads as its own panel
+     sitting on the purplish/reddish/bluish page. */
+  main#top .focus-panel {
+    background:
+      radial-gradient(520px 300px at 85% -10%, rgba(45, 212, 191, .28), transparent 65%),
+      linear-gradient(150deg, #04252b 0%, #07332f 42%, #0a2a3a 72%, #111c2e 100%);
+    background-size: 180% 180%, 180% 180%;
+    border: 1px solid rgba(94, 234, 212, .55);
+    box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(153, 246, 228, .22);
+  }
+  main#top .dissertation-label { color: #5eead4; letter-spacing: .04em; text-transform: uppercase; }
+  main#top .focus-panel .contrast-list .ipa { color: #99f6e4; }
+  @media (prefers-reduced-motion: reduce) { main#top { animation: none; } }
+
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .scroll-progress span, .grad-text, .section-title::after, .apps-frame::before,
@@ -529,6 +597,7 @@
 </div>
 
 <main class="wrap" id="top">
+  <div class="main-vowel-stage" id="mainVowelStage" aria-hidden="true"></div>
 
   <!-- ================= HERO ================= -->
   <header class="hero">
@@ -1195,7 +1264,7 @@ setTimeout(() => {
   /* Light tints so the vowels stay visible on the blue-purple gradient. */
   var COLORS = ["#93c5fd","#a5b4fc","#c4b5fd","#f0abfc","#7dd3fc"];
 
-  var stage = document.getElementById("vowelStage");
+  function initVowels(stage) {
   if (!stage) return;
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var W = stage.clientWidth, H = stage.clientHeight;
@@ -1244,7 +1313,7 @@ setTimeout(() => {
     var size = Math.round(15 + depth * depth * 46 + rand(0, 8));
     el.style.fontSize = size + "px";
     el.style.color = pick(COLORS);
-    var baseOpacity = 0.08 + depth * 0.16;
+    var baseOpacity = (0.08 + depth * 0.16) * (stage.id === "mainVowelStage" ? 0.8 : 1);
     el.style.opacity = baseOpacity.toFixed(3);
     if (depth < 0.4) el.style.filter = "blur(" + (1.4 - depth * 2.2).toFixed(1) + "px)";
     else if (depth < 0.6) el.style.filter = "blur(0.5px)";
@@ -1278,9 +1347,11 @@ setTimeout(() => {
   }
 
   function countForPanel() {
-    var n = Math.round((W * H) / 14000);
+    var main = stage.id === "mainVowelStage";
+    var n = Math.round((W * H) / (main ? 26000 : 14000));
     if (n < 16) n = 16;
-    if (n > 28) n = 28;
+    var cap = main ? 64 : 28;
+    if (n > cap) n = cap;
     return n;
   }
 
@@ -1343,6 +1414,9 @@ setTimeout(() => {
   build(countForPanel());
   layoutStatic();
   if (!reduced) raf = requestAnimationFrame(step);
+  }
+  initVowels(document.getElementById("mainVowelStage"));
+  initVowels(document.getElementById("vowelStage"));
 })();
 </script>
 <script>
