@@ -536,7 +536,8 @@
       }
       function pop() {
         try {
-          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          var audioCtx = window.__bengptAudioCtx || null;
+          if (!audioCtx) { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); window.__bengptAudioCtx = audioCtx; }
           if (audioCtx.state === 'suspended') audioCtx.resume();
           var t = audioCtx.currentTime;
           var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
