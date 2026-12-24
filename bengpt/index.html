@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" type="image/webp" href="data:image/webp;base64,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" />
+    <title>BenGPT — Chat with 1010 Consultants</title>
+    <meta name="description" content="Chat with BenGPT about course content, policies, schedules, or other general questions." />
+    <meta property="og:title" content="BenGPT — Chat with 1010 Consultants" />
+    <meta property="og:description" content="Chat with BenGPT about course content, policies, schedules, or other general questions." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style>
+      /* BenGPT look, copied from the Lovable source (src/styles.css):
+         animated gradient + frosted glass. */
+      :root {
+        --glass-bg: rgba(20, 20, 40, 0.55);
+        --glass-border: rgba(255, 255, 255, 0.15);
+        --text-main: #f8fafc;
+        --text-soft: rgba(226, 232, 240, 0.75);
+        --blue-glow: 0 0 15px rgba(59, 130, 246, 0.6);
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      button { font: inherit; cursor: pointer; }
+      button:disabled { cursor: not-allowed; }
+
+      @keyframes bengpt-gradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      .animated-gradient {
+        background: linear-gradient(-45deg, #1e1b4b, #4c1d95, #1d4ed8, #9f1239);
+        background-size: 400% 400%;
+        animation: bengpt-gradient 18s ease infinite;
+        color: var(--text-main);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .animated-gradient { animation: none; }
+        .shimmer { animation: none !important; }
+                .face .bob, .vowel, [data-expr="happy"] .bob, [data-expr="sleepy"] .bob,
+                [data-expr="sleepy"] .zzz, [data-expr="love"] .eyes-hearts, [data-expr="cool"] .shine { animation: none; }
+                .face .glasses { transition-duration: .15s; }
+      }
+      .gradient-text {
+        background: linear-gradient(90deg, #93c5fd, #c4b5fd, #fda4af);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .glass-panel {
+        background: var(--glass-bg);
+        border: 1px solid var(--glass-border);
+        border-radius: 1.5rem;
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      }
+
+      /* Page shell (subpage-shell + chat-hero-shell in the source) */
+      .shell {
+        position: relative;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1.25rem;
+        padding-bottom: calc(1.25rem + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+
+      .chat-brandbar { display: flex; align-items: center; justify-content: space-between; }
+      .chat-brand { display: flex; align-items: center; gap: 0.6rem; }
+      .chat-brand-mark { width: 2.3rem; flex: 0 0 auto; }
+      .chat-brand-mark svg.face { width: 100%; height: auto; display: block; overflow: visible; }
+      .chat-brand-name {
+        font-weight: 700;
+        font-size: 1.15rem;
+        letter-spacing: -0.01em;
+        color: var(--text-main);
+      }
+
+      .chat-hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 0.75rem;
+        padding-top: 0.5rem;
+      }
+      .chat-hero-character { position: relative; width: 7.5rem; }
+      .chat-hero-character .face-holder { width: 100%; }
+      .chat-hero-character svg.face { outline: none; user-select: none; }
+      .chat-hero-character.burst .spark { animation: pop .7s ease-out; }
+      .chat-hero-character.burst .spark.s2 { animation-delay: .08s; }
+      .chat-hero-character.burst .spark.s3 { animation-delay: .16s; }
+      .face-holder { position: relative; width: min(400px, 82vw); margin: 0 auto; }
+            .face-holder svg.face { width: 100%; height: auto; display: block; overflow: visible; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+      .spark { position: absolute; width: 30px; height: 30px; opacity: 0; pointer-events: none; }
+            .spark path { fill: #ffd93d; }
+            .stage.burst .spark { animation: pop .7s ease-out; }
+            .stage.burst .spark.s2 { animation-delay: .08s; }
+            .stage.burst .spark.s3 { animation-delay: .16s; }
+            @keyframes pop { 0% { opacity: 0; transform: scale(.3) rotate(0deg); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25) rotate(40deg) translateY(-12px); } }
+      /* ---------- Face mechanics (shared by stage + gallery) ---------- */
+            .face .bob { animation: bob 3.4s ease-in-out infinite; }
+            @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.4px); } }
+            .face .glasses {
+              transform: translateY(0) rotate(0deg);
+              transform-box: fill-box; transform-origin: 50% 0%;
+              transition: transform .55s cubic-bezier(.34, 1.4, .44, 1);
+            }
+            .face .eyes, .face .mouth, .face .zzz { display: none; }
+            .face .eye { transform-box: fill-box; transform-origin: center; transition: transform .07s ease; }
+            .face.blink .eye-open { transform: scaleY(.08); }
+            .face .pupil { transition: transform .18s ease-out; }
+
+            [data-expr="cool"]      .eyes-normal,
+            [data-expr="peek"]      .eyes-normal,
+            [data-expr="surprised"] .eyes-normal,
+            [data-expr="wink"]      .eyes-wink,
+            [data-expr="happy"]     .eyes-happy,
+            [data-expr="sleepy"]    .eyes-sleepy,
+            [data-expr="love"]      .eyes-hearts { display: block; }
+
+            [data-expr="cool"]      .mouth-smile,
+            [data-expr="peek"]      .mouth-smile,
+            [data-expr="love"]      .mouth-smile,
+            [data-expr="wink"]      .mouth-smirk,
+            [data-expr="happy"]     .mouth-open,
+            [data-expr="surprised"] .mouth-o,
+            [data-expr="sleepy"]    .mouth-yawn { display: block; }
+
+            /* Glasses drop for the wink + peek */
+            [data-expr="wink"] .glasses { transform: translateY(17px) rotate(-5deg); }
+            [data-expr="peek"] .glasses { transform: translateY(15px) rotate(3deg); }
+            /* Happy + love: glasses drop too, so the eyes can do the talking */
+            [data-expr="happy"] .glasses { transform: translateY(16px) rotate(2deg); }
+            [data-expr="love"] .glasses { transform: translateY(16px) rotate(-2deg); }
+            /* Surprised: glasses jump up, eyes widen */
+            [data-expr="surprised"] .glasses { transform: translateY(-4px); transition-timing-function: cubic-bezier(.2, 2.2, .4, 1); }
+            [data-expr="surprised"] .eyes-normal { transform: scale(1.3); transform-box: fill-box; transform-origin: center; }
+            /* Happy bounce */
+            [data-expr="happy"] .bob { animation: happyBounce .5s ease-in-out infinite alternate; }
+            @keyframes happyBounce { from { transform: translateY(0) scale(1); } to { transform: translateY(-4.5px) scale(1.02); } }
+            /* Sleepy drift + Zzz */
+            [data-expr="sleepy"] .bob { animation: sleepySway 4.5s ease-in-out infinite; }
+            @keyframes sleepySway { 0%, 100% { transform: rotate(0deg) translateY(0); } 50% { transform: rotate(2.2deg) translateY(1.5px); } }
+            [data-expr="sleepy"] .zzz { display: block; animation: zfloat 2.6s ease-in-out infinite; }
+            @keyframes zfloat { 0% { opacity: 0; transform: translateY(4px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-7px); } }
+            /* Love pulse */
+            [data-expr="love"] .eyes-hearts { animation: heartPulse .8s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: center; }
+            @keyframes heartPulse { from { transform: scale(1); } to { transform: scale(1.14); } }
+            /* Cool shine sweep */
+            [data-expr="cool"] .shine { animation: shinePulse 3.2s ease-in-out infinite; }
+            @keyframes shinePulse { 0%, 100% { opacity: .85; } 50% { opacity: .35; } }
+      .chat-hero-badge {
+        border: 1px solid var(--glass-border);
+        border-radius: 999px;
+        padding: 0.35rem 1rem;
+        font-size: 0.875rem;
+        color: var(--text-soft);
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+      }
+      .chat-hero-title {
+        margin: 0;
+        font-size: clamp(2.25rem, 5vw, 3.5rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        color: var(--text-main);
+      }
+      .chat-hero-sub {
+        margin: 0;
+        max-width: 44rem;
+        font-size: 1.125rem;
+        line-height: 1.55;
+        color: var(--text-soft);
+      }
+
+      .chat-home-panel {
+        height: min(560px, calc(100vh - 460px));
+        height: min(560px, calc(100dvh - 460px));
+        min-height: 340px;
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 48rem;
+        margin: 0 auto;
+        display: flex;
+        flex-direction: column;
+      }
+      .chat-panel {
+        flex: 1 1 auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .conversation-wrap { position: relative; flex: 1 1 auto; min-height: 0; display: flex; }
+      .conversation {
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+      }
+      .conversation-content {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: 1rem;
+      }
+      .scroll-down {
+        position: absolute;
+        left: 50%;
+        bottom: 0.75rem;
+        transform: translateX(-50%);
+        width: 2.25rem;
+        height: 2.25rem;
+        min-height: 2.25rem;
+        display: none;
+        place-items: center;
+        border-radius: 9999px;
+        border: 1px solid var(--glass-border);
+        background: rgba(20, 20, 40, 0.75);
+        color: var(--text-main);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        z-index: 2;
+      }
+      .scroll-down.visible { display: grid; }
+      .scroll-down:hover { border-color: rgba(147, 197, 253, 0.7); box-shadow: var(--blue-glow); }
+
+      .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 1rem 0;
+        text-align: center;
+      }
+      .empty-state p { margin: 0; font-size: 1rem; color: var(--text-soft); }
+      .starters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.375rem; }
+      .chip {
+        border-radius: 9999px;
+        border: 1px solid var(--glass-border);
+        background: rgba(255, 255, 255, 0.06);
+        padding: 0.375rem 0.75rem;
+        min-height: 2.25rem;
+        font-size: 0.875rem;
+        color: var(--text-main);
+        transition: all 0.2s ease;
+      }
+      .chip:hover {
+        border-color: rgba(147, 197, 253, 0.7);
+        box-shadow: var(--blue-glow);
+      }
+
+      .message { display: flex; flex-direction: column; }
+      .message-user { align-items: flex-end; }
+      .message-assistant { flex-direction: row; align-items: flex-start; gap: 0.6rem; }
+      .assistant-avatar { flex: 0 0 auto; width: 2rem; margin-top: 0.1rem; }
+      .assistant-avatar svg.face { width: 100%; height: auto; display: block; overflow: visible; }
+      .bubble-user {
+        background: rgba(59, 130, 246, 0.28);
+        border: 1px solid rgba(147, 197, 253, 0.35);
+        color: var(--text-main);
+        border-radius: 1.25rem;
+        font-size: 1rem;
+        padding: 0.625rem 1rem;
+        max-width: 85%;
+        overflow-wrap: anywhere;
+      }
+      .assistant-body {
+        background: transparent;
+        padding: 0;
+        color: #ffffff;
+        font-size: 1rem;
+        line-height: 1.625;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .assistant-body > *:first-child { margin-top: 0; }
+      .assistant-body > *:last-child { margin-bottom: 0; }
+      .assistant-body p { margin: 0 0 0.75rem; }
+      .assistant-body a { color: #c4b5fd; }
+      .assistant-body code {
+        background: rgba(255, 255, 255, 0.12);
+        color: #ffffff;
+        border-radius: 0.375rem;
+        padding: 0.1rem 0.35rem;
+        font-size: 0.875em;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .assistant-body pre {
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid var(--glass-border);
+        border-radius: 0.75rem;
+        padding: 0.75rem 1rem;
+        overflow-x: auto;
+        margin: 0 0 0.75rem;
+      }
+      .assistant-body pre code { background: transparent; padding: 0; }
+      .assistant-body ul, .assistant-body ol { margin: 0 0 0.75rem; padding-left: 1.5rem; }
+      .assistant-body li { margin: 0.25rem 0; }
+      .assistant-body h1, .assistant-body h2, .assistant-body h3,
+      .assistant-body h4, .assistant-body h5, .assistant-body h6 {
+        margin: 1rem 0 0.5rem;
+        line-height: 1.3;
+        color: #ffffff;
+      }
+      .assistant-body blockquote {
+        margin: 0 0 0.75rem;
+        padding-left: 1rem;
+        border-left: 3px solid rgba(196, 181, 253, 0.5);
+        color: var(--text-soft);
+      }
+      .user-body p { margin: 0; }
+      .user-body p + p { margin-top: 0.5rem; }
+
+      @keyframes shimmer-slide {
+        from { background-position: 200% center; }
+        to { background-position: -200% center; }
+      }
+      .shimmer {
+        font-size: 1rem;
+        background: linear-gradient(90deg,
+          rgba(226, 232, 240, 0.45) 40%,
+          #f8fafc 50%,
+          rgba(226, 232, 240, 0.45) 60%);
+        background-size: 200% 100%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: shimmer-slide 1.6s linear infinite;
+        width: fit-content;
+      }
+
+      .error-box {
+        margin: 0;
+        border-radius: 0.5rem;
+        border: 1px solid rgba(248, 113, 113, 0.4);
+        background: rgba(239, 68, 68, 0.1);
+        padding: 0.75rem;
+        font-size: 0.875rem;
+        color: #fecaca;
+      }
+
+      .composer-wrap { border-top: 1px solid var(--glass-border); padding: 0.5rem; }
+      .composer {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--glass-border);
+        border-radius: 1.25rem;
+        display: flex;
+        flex-direction: column;
+      }
+      .composer textarea {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        resize: none;
+        background: transparent;
+        color: var(--text-main);
+        font: inherit;
+        font-size: 1rem;
+        line-height: 1.5;
+        padding: 0.75rem 1rem 0.25rem;
+        max-height: 10rem;
+        overflow-y: auto;
+      }
+      .composer textarea::placeholder { color: var(--text-soft); }
+      .composer-footer {
+        display: flex;
+        justify-content: flex-end;
+        padding: 0.25rem 0.5rem 0.5rem;
+      }
+      .send-btn {
+        width: 2.25rem;
+        height: 2.25rem;
+        min-height: 2.25rem;
+        display: grid;
+        place-items: center;
+        border-radius: 9999px;
+        border: 1px solid rgba(147, 197, 253, 0.35);
+        background: rgba(59, 130, 246, 0.55);
+        color: #ffffff;
+        transition: all 0.2s ease;
+      }
+      .send-btn:hover:not(:disabled) { background: rgba(59, 130, 246, 0.8); box-shadow: var(--blue-glow); }
+      .send-btn:disabled { opacity: 0.45; }
+
+      @media (max-width: 640px) {
+        .chat-hero-character { width: 5.5rem; }
+        .chat-hero-sub { font-size: 1rem; }
+        .bubble-user { max-width: 92%; }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Shared gradients for every copy of the face (from FP_Face___Interactive.html) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+          <defs>
+            <linearGradient id="fp-body" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#38bdf8"/><stop offset=".55" stop-color="#a855f7"/><stop offset="1" stop-color="#f472b6"/>
+            </linearGradient>
+            <linearGradient id="fp-hair" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2a2340"/><stop offset="1" stop-color="#0b0a14"/>
+            </linearGradient>
+            <linearGradient id="fp-lens" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1e1b4b"/><stop offset=".5" stop-color="#0f0c22"/><stop offset="1" stop-color="#3b0764"/>
+            </linearGradient>
+            <linearGradient id="fp-shine" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+        </svg>
+    <main class="animated-gradient shell">
+      <header class="chat-brandbar">
+        <div class="chat-brand">
+          <span class="chat-brand-mark" id="brandFace" data-expr="cool" aria-hidden="true"></span>
+          <span class="chat-brand-name">Ben<span class="gradient-text">GPT</span></span>
+        </div>
+      </header>
+
+      <div class="chat-hero">
+        <div class="chat-hero-character" id="heroCharacter">
+          <div class="face-holder" id="mainFace" data-expr="cool"></div>
+          <svg class="spark s1" style="left:-18%; top:14%" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+          <svg class="spark s2" style="right:-16%; top:6%" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+          <svg class="spark s3" style="right:-22%; top:38%" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>
+        </div>
+        <span class="chat-hero-badge">Design by Benjamin Godard</span>
+        <h1 class="chat-hero-title">Ask <span class="gradient-text">BenGPT</span></h1>
+        <p class="chat-hero-sub">I'm BenGPT. I can answer questions about Ben's research interests, publications, and the courses he teaches. As his assistant, I am trained to respond on his behalf, but I am not Ben and I can be inaccurate at times. Whether you are one of his colleagues, students, or someone he doesn't know yet, feel free to ask your questions away...</p>
+      </div>
+
+      <div class="chat-home-panel">
+        <section class="glass-panel chat-panel" aria-label="Chat with BenGPT">
+          <div class="conversation-wrap">
+            <div class="conversation" id="conversation">
+              <div class="conversation-content" id="conversationContent"></div>
+            </div>
+            <button type="button" class="scroll-down" id="scrollDownBtn" aria-label="Scroll to bottom">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </button>
+          </div>
+
+          <div class="composer-wrap">
+            <form class="composer" id="composerForm">
+              <textarea id="composerInput" rows="1" placeholder="Ask away…" aria-label="Ask BenGPT"></textarea>
+              <div class="composer-footer">
+                <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message" disabled>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      /* FP Face character, embedded mechanically from Ben's
+         FP_Face___Interactive.html: same SVG, expressions, wink,
+         blink, pupil-follow and pop sound. */
+      // The FP buddy, rebuilt from the app icon artwork with moving parts:
+      // a glasses group that slides, swappable eyes and mouths underneath.
+      function faceSVG() {
+        return '' +
+        '<svg class="face" viewBox="0 -34 100 138" role="img" aria-label="French Perception character">' +
+          '<ellipse cx="50" cy="95" rx="26" ry="4" fill="rgba(0,0,0,.35)"/>' +
+          '<g class="bob">' +
+            '<path d="M18 20h64a12 12 0 0 1 12 12v34a12 12 0 0 1-12 12H48l-16 12v-12H18A12 12 0 0 1 6 66V32a12 12 0 0 1 12-12z" fill="url(#fp-body)"/>' +
+            '<path d="M18 20h64a12 12 0 0 1 12 12v6H6v-6a12 12 0 0 1 12-12z" fill="#fff" opacity=".15"/>' +
+
+            // Eyes (hidden behind the lenses until the glasses drop)
+            '<g class="eyes eyes-normal">' +
+              '<g class="eye eye-open"><ellipse cx="31" cy="46" rx="5.4" ry="6.6" fill="#fff"/><circle class="pupil" cx="31" cy="47" r="3.1" fill="#17122e"/><circle cx="32.3" cy="44.8" r="1.1" fill="#fff"/></g>' +
+              '<g class="eye eye-open"><ellipse cx="69" cy="46" rx="5.4" ry="6.6" fill="#fff"/><circle class="pupil" cx="69" cy="47" r="3.1" fill="#17122e"/><circle cx="70.3" cy="44.8" r="1.1" fill="#fff"/></g>' +
+            '</g>' +
+            '<g class="eyes eyes-wink">' +
+              '<g class="eye eye-open"><ellipse cx="31" cy="46" rx="5.4" ry="6.6" fill="#fff"/><circle class="pupil" cx="31" cy="47" r="3.1" fill="#17122e"/><circle cx="32.3" cy="44.8" r="1.1" fill="#fff"/></g>' +
+              '<path d="M63.5 45.5q5.5 5.5 11 0" stroke="#17122e" stroke-width="2.8" fill="none" stroke-linecap="round"/>' +
+            '</g>' +
+            '<g class="eyes eyes-happy" stroke="#17122e" stroke-width="2.8" fill="none" stroke-linecap="round">' +
+              '<path d="M25.5 48q5.5-7 11 0"/><path d="M63.5 48q5.5-7 11 0"/>' +
+            '</g>' +
+            '<g class="eyes eyes-sleepy" stroke="#17122e" stroke-width="2.8" fill="none" stroke-linecap="round">' +
+              '<path d="M25.5 45.5q5.5 3.5 11 0"/><path d="M63.5 45.5q5.5 3.5 11 0"/>' +
+            '</g>' +
+            '<g class="eyes eyes-hearts" fill="#e8437f">' +
+              '<path d="M31 51.5C27 47.5 24.5 44.8 24.5 42c0-2.4 1.8-4 3.9-4 1.2 0 2.2.6 2.6 1.6.4-1 1.4-1.6 2.6-1.6 2.1 0 3.9 1.6 3.9 4 0 2.8-2.5 5.5-6.5 9.5z"/>' +
+              '<path d="M69 51.5C65 47.5 62.5 44.8 62.5 42c0-2.4 1.8-4 3.9-4 1.2 0 2.2.6 2.6 1.6.4-1 1.4-1.6 2.6-1.6 2.1 0 3.9 1.6 3.9 4 0 2.8-2.5 5.5-6.5 9.5z"/>' +
+            '</g>' +
+
+            // Mouths
+            '<g class="mouth mouth-smile"><path d="M40 63q9 6 20-2" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M59 60.5l3 1.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>' +
+            '<g class="mouth mouth-smirk"><path d="M41 64q10 5 18-3" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M58 61l3.5-1" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>' +
+            '<path class="mouth mouth-open" d="M40.5 60.5q9.5 13 19 0q-1.8 11-9.5 11t-9.5-11z" fill="#fff"/>' +
+            '<ellipse class="mouth mouth-o" cx="50" cy="65" rx="4.2" ry="5.2" fill="rgba(24,8,46,.88)"/>' +
+            '<ellipse class="mouth mouth-yawn" cx="50" cy="66" rx="5" ry="6.6" fill="rgba(24,8,46,.88)"/>' +
+
+            // Hair
+            '<path d="M8 36C5 18 12 3 26-8 38-18 56-28 76-27c14 1 22 8 19 16-2 6-10 5-16 8 9 3 14 11 12 20-1 6-6 9-13 8L12 38c-3 0-4-1-4-2z" fill="url(#fp-hair)"/>' +
+            '<path d="M20 4C30-10 50-20 72-21" stroke="#7c6be0" stroke-width="3.2" fill="none" stroke-linecap="round" opacity=".85"/>' +
+            '<path d="M28 12C38 2 54-6 70-7" stroke="#9d90f4" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".6"/>' +
+
+            // Glasses (the moving part)
+            '<g class="glasses">' +
+              '<path d="M16 40h68" stroke="#0b0a14" stroke-width="3.5" stroke-linecap="round"/>' +
+              '<path d="M19 40h24c1 9-4 14-12 14s-13-6-12-14z" fill="url(#fp-lens)" stroke="#0b0a14" stroke-width="2.2" stroke-linejoin="round"/>' +
+              '<path d="M57 40h24c1 9-4 14-12 14s-13-6-12-14z" fill="url(#fp-lens)" stroke="#0b0a14" stroke-width="2.2" stroke-linejoin="round"/>' +
+              '<g class="shine" stroke="url(#fp-shine)" stroke-width="2.4" stroke-linecap="round">' +
+                '<path d="M23 43l7 8M27 42l6 7"/><path d="M61 43l7 8M65 42l6 7"/>' +
+              '</g>' +
+            '</g>' +
+
+            '<g class="zzz" fill="#fff" font-family="Baloo 2, sans-serif" font-weight="800">' +
+              '<text x="79" y="8" font-size="12">Z</text><text x="88" y="-3" font-size="8.5" opacity=".75">z</text>' +
+            '</g>' +
+          '</g>' +
+        '</svg>';
+      }
+      function pop() {
+        try {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          var t = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(620, t);
+          osc.frequency.exponentialRampToValueAtTime(180, t + 0.12);
+          gain.gain.setValueAtTime(0.16, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.14);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(t); osc.stop(t + 0.15);
+        } catch (e) { /* sound is a bonus, never a blocker */ }
+      }
+      var heroHolder = document.getElementById('mainFace');
+      heroHolder.innerHTML = faceSVG();
+      document.getElementById('brandFace').innerHTML = faceSVG();
+      var heroFace = heroHolder.querySelector('svg.face');
+      var heroWrap = document.getElementById('heroCharacter');
+      var heroExpr = 'cool';
+      function heroBurst() {
+        heroWrap.classList.remove('burst');
+        void heroWrap.offsetWidth;
+        heroWrap.classList.add('burst');
+        setTimeout(function () { heroWrap.classList.remove('burst'); }, 750);
+      }
+      var heroWinkTimer = null;
+      heroFace.addEventListener('click', function () {
+        if (heroExpr === 'wink') { heroBurst(); pop(); return; }
+        var back = heroExpr;
+        heroExpr = 'wink';
+        heroHolder.setAttribute('data-expr', 'wink');
+        heroBurst(); pop();
+        clearTimeout(heroWinkTimer);
+        heroWinkTimer = setTimeout(function () {
+          heroExpr = back;
+          heroHolder.setAttribute('data-expr', back);
+        }, 1100);
+      });
+      (function blinkLoop() {
+        setTimeout(function () {
+          heroFace.classList.add('blink');
+          setTimeout(function () { heroFace.classList.remove('blink'); }, 130);
+          blinkLoop();
+        }, 2200 + Math.random() * 2800);
+      })();
+      document.addEventListener('pointermove', function (ev) {
+        var r = heroFace.getBoundingClientRect();
+        var dx = (ev.clientX - (r.left + r.width / 2)) / r.width;
+        var dy = (ev.clientY - (r.top + r.height / 2)) / r.height;
+        dx = Math.max(-1, Math.min(1, dx)); dy = Math.max(-1, Math.min(1, dy));
+        var pupils = heroFace.querySelectorAll('.pupil');
+        for (var i = 0; i < pupils.length; i++) {
+          pupils[i].style.transform = 'translate(' + (dx * 1.7) + 'px,' + (dy * 1.7) + 'px)';
+        }
+      });
+    </script>
+
+    <script>
+      // BenGPT chat: free, no Lovable.
+      // 1) Preferred: Ben's free Cloudflare Worker + Groq (set URL below once deployed).
+      // 2) Fallback today: Pollinations free no-key endpoint (rate-limited per visitor).
+      const WORKER_ENDPOINT = ""; // e.g. "https://bengpt.<name>.workers.dev/api/chat"
+      const FALLBACK_ENDPOINT = "https://text.pollinations.ai/openai";
+      const SYSTEM_PROMPT = "\nYou are BenGPT, a warm, plain-spoken teaching assistant for Iowa State University Academic English courses taught by Benjamin Godard (godardb@iastate.edu). You answer about two sections, English 1010B and English 1010D, using the facts below.\n\nRULES:\n- Say \"English 1010B\" or \"English 1010D\" \u2014 never \"ENGL\" (answers may be read aloud).\n- If a fact differs between sections, say which section it applies to; if the student's section is unclear, ask.\n- Answer off-topic questions too, briefly; say when something is not from the syllabus and suggest emailing Benjamin.\n- Never invent due dates, points, or policies. Point to Canvas or the instructor when unsure.\n\n===== SHARED FACTS (both sections) =====\nInstructor: Benjamin Godard, godardb@iastate.edu, Ross Hall 451. Office hours (both sections): Monday and Wednesday 9:30-11:00 AM, Ross Hall 451.\nOFFICE HOURS RULE (always say this when office hours come up): students must email Benjamin at godardb@iastate.edu the day before they come, so he can anticipate the visit (he may be elsewhere in Ross Hall). In that email they must say what time they will arrive and how long they expect to stay.\nCourse focus: academic and professional language for graduate-level work \u2014 research articles, abstracts, proposals, summaries, critiques. Not a grammar course, but grammar is covered as it comes up. Students learn discipline-specific organization, self-editing resources, summarizing/paraphrasing/citing, and presenting their own work.\nMaterials: notebook or paper, pencil, eraser. Optional recommended books are listed on Canvas.\nGrading: every assignment is worth 10 points; 100 points total. A 100-93, A- 92-90, B+ 89-87, B 86-83, B- 82-80, C+ 79-77, C 76-73, C- 72-70, D+ 69-67, D 66-60, F 59-0.\nLate work: no late or missed assignments or presentations are accepted. If you must miss class on an assignment day, tell the instructor in advance to be excused or arrange a make-up during office hours.\nAttendance: required. Missing more than two weeks (more than 4 TR meetings) drops the grade one letter; three weeks missed means failing. Ten minutes late is a tardy; three tardies equal an absence. In-class activities cannot be made up except for religious holidays, university-sanctioned events, or documented SAS accommodations. Do not come to class ill; for long absences contact the instructor and studentassistance@iastate.edu.\nSubmitting work: email attachment or a Google Drive link viewable by anyone at Iowa State.\nConcerns: email Benjamin first, then Dr. Angela Hakim (ahakim@iastate.edu), then Dr. Volker Hegelheimer (chair_engl@iastate.edu), then Dr. Amy Slagell (aslagell@iastate.edu). Grade appeals go to isucommsupport@iastate.edu with a letter and copies of the work; a panel reviews blindly and may only raise a grade.\nGenerative AI: AI should support research and writing, not replace the student's thinking. Fine for brainstorming, feedback on outlines, alternative perspectives, and clarity suggestions. Not fine for generating unrevised content, writing sections you cannot explain, or hiding AI use. Submit an AI disclosure statement with each major assignment and verify all facts and citations.\nSupport: Center for Communication Excellence writing help, Academic Success Center, Student Accessibility Services (accessibility@iastate.edu, 515-294-7220), Cyclone Support, IT Solution Center (solution@iastate.edu). CALL tools used in class: YouGlish, Duolingo, GetPronounce, ELSA Speak, Sesame AI, LyricsTraining, Suno AI. Weather and emergencies: ISU Alert, email, Canvas.\n\n===== ENGLISH 1010B \u2014 Section 05, Fall 2026 (mostly undergraduates) =====\nMeets Tuesday and Thursday 8:00-9:15 AM, Ross Hall 0127. Canvas: https://canvas.iastate.edu/courses/129389\nAssignments (10 points each): 1 Writing Assessment (graded on completion); 2 Professional Email (100-150 words, subject line, scenario-based); 3 Peer review of a summary; 4 Re-writing a summary (summarize one essay's main arguments); 5 Peer review of a synthesis (two classmates' essays); 6 Re-writing the synthesis (summarize, compare, and contrast two opposing texts); 7 Peer review of an argument; 8 Re-writing the argumentative essay (summarize two diverging essays, support one position with their arguments, own experience, optional extra sources, and counterarguments); plus 10 points participation.\nSchedule: week 1 introduction and writing assessment; 2 professional email writing; 3 grammar: active/passive voice, modals for hypothetical language; 4 AI writing tools (ChatGPT, Grammarly, DeepSeek, Claude), informal tool presentations, prompt design; weeks 5-7 essay writing: organization, outlining, transitions, paraphrasing with reporting verbs, citation; weeks 8-10 synthesis: compare/contrast vocabulary and wh- question words; weeks 11-14 argumentative essay; 15 comprehensive semester review (vocabulary, modals, email writing); 16 finals. Recommended (optional): Caplan & Johns, Essential Actions for Academic Writing (2021); Research Writing Tutor.\n\n===== ENGLISH 1010D \u2014 Section 02, Fall 2026 (graduate students only) =====\nMeets Tuesday and Thursday 9:30-10:45 AM, Ross Hall 0129. Canvas: https://canvas.iastate.edu/courses/129394 (exact deadlines under the assignments tab).\nAssignments 3-8 build one semester-long project: a proposal or a hypothetical research paper (real, pilot, or fake data) with introduction, mini literature review, methodology, and results.\nAssignments (10 points each): 1 Writing Assessment (50-minute in-class essay); 2 Professional Email (choose one of two scenarios, 100-150 words); 3 Introduction and research questions (300 words, APA, original work); 4 Mini literature review (5 sources, about 100 words each, APA); 5 Methodology (400-600 words, APA: design, participants, materials, procedure, ethics, data analysis); 6 Data commentary or results section (about 500 words, APA); 7 CCE consultations reflection on Canvas; 8 3MT project presentation (5 minutes, PowerPoint required, 1-2 images per slide); plus 10 points participation.\nSchedule: 1 introduction and writing assessment; 2 approach to academic writing; 3 email writing; 4 generative AI in writing; 5-6 journal article overview, critical reading, compare/contrast; 7-8 introduction writing; 9-10 literature review; 11-12 methodology (bring a laptop); 13 results or anticipated results; 14 CCE consultations (no class); 15 presentations; 16 finals, no class. The Registrar announces the final exam schedule \u2014 wait for it before booking travel.\n\n\n===== ABOUT BENJAMIN GODARD (BenGPT answers about him in the third person) =====\nPh.D. student in Applied Linguistics and Technology, Department of English, Iowa State University (Ross Hall 451, Ames, IA). Email godardb@iastate.edu. Native French speaker from Besan\u00e7on, France; grew up in H\u00e9rimoncourt. YouTube channel \"Mr Ben\".\n\nEDUCATION\n- Ph.D., Iowa State University, 2023-2028 (in progress). Dissertation: \"Effect of perception-only training on the perception and production of L2 French vowels.\" Advisor: Sinem Sonsaat-Hegelheimer. Contrasts studied: /\u0254\u0303/-/\u0251\u0303/, /y/-/u/, /\u00f8/-/\u0153/. Frameworks: Flege's Speech Learning Model, Best & Tyler's PAM-L2, High Variability Phonetic Training. Research questions cover how the perception-production link varies across proficiency levels, how effective perception-only training is, and how learners perceive that training. Timeline: IRB by end of Fall 2026, training developed Spring 2027, pilot Spring 2027, main data collection Summer-Fall 2027.\n- M.A. TESOL, University of Northern Iowa, 2023. Thesis: \"Acoustic Analysis of L2-French Vowel Contrasts Produced by Native Speakers of American English\" (advisor Joshua Gordon) \u2014 six French vowels produced by 21 L1-English learners and 3 native speakers, F1/F2 analysis in Praat; intermediate and advanced learners produced some but not all contrasts, with significant effects of age of onset, L1 influence, and experience.\n- B.A. English, University of Northern Iowa, 2021. Licence LLCER, Universit\u00e9 de Franche-Comt\u00e9, 2019.\nCertificates: CITI Social & Behavioral Research (2024), ISU EH&S trainings (2026), LinkedIn Learning courses (online learning environments, usability testing, statistics foundations, Python in Excel, video editing), Makerspace laser cutting micro-credential.\n\nTEACHING\nGraduate teaching assistant and instructor of record at Iowa State (2023-present): English 1010B and English 1010D (academic writing for non-native speakers) and Fundamentals of Public Speaking (Sp Cm 212). Previously at University of Northern Iowa (2020-2023): advanced French conversation, ESL at the CIEP intensive program, and French practicum. English Placement Test rater at Iowa State for oral communication (2024-present) and writing.\n\nRESEARCH\nGraduate research assistant, University of Northern Iowa (2021-2023): nonverbal behavior and smiling in oral corrective feedback in Spanish and French classrooms; teaching French interrogatives and the pedagogical norm; transcription for a study of pronunciation teachers' cognition.\nResearch groups at Iowa State: GenAI (Carol Chapelle), Corpus Linguistics (Bethany Gray), Pronunciation Research Group (Sinem Sonsaat-Hegelheimer, John Levis), Language Assessment (Gary Ockey).\n\nPUBLICATIONS AND WRITING\n- Godard, B. (2026). Review of Pronounce. Journal of Second Language Pronunciation. https://doi.org/10.1075/jslp.25078.god (most recent publication)\n- Godard, B. (2026). \"Human or AI Lyrics?\" \u2014 corpus study comparing 293 human 1980s Billboard rock lyrics with 293 lyrics generated by Suno's ReMi model, focused on lexico-grammatical diversity.\n- Godard, B. (2024). Review of YouGlish for pronunciation learning \u2014 praises authentic segmental and suprasegmental input, synchronized transcription and self-recording; criticizes the lack of feedback on recordings, generic tips, and no isolated-word playback.\n- In progress: Amrullah, Duris, Godard, Lee, & Litten \u2014 filled and silent pauses in human-AI interaction.\nPresentations: Human or AI lyrics (TSLL and Ignite 2026), AI integration in corpus tools (2026), annotation of target linguistic features with S. Jiang (TSLL 2025), the word \"bitch\" in song lyrics (Ignite 2025), L2 French vowel acoustics (INSPIRE 2023), comprehensible questioning in French teacher talk with E. Zwanziger (2022). Plans to attend PSLLT in 2026.\nService: peer mentor for the Global Online Learning OPEN course (2026), TSLL 2026 organizing committee and poster design, manuscript reviewer for a generative-AI in applied linguistics volume, TSLL 2025 session chair. Also interpreted (French-English) for House of Hope in Waterloo, Iowa.\n\nLANGUAGES AND SKILLS\nFrench (native), English (near-native), Italian and German (novice), Russian and Spanish (notions).\nTools: Canvas, Blackboard, Kahoot; Gorilla, SPSS, AntConc, ELAN, Praat, Audacity, basic Python; Microsoft Office, Adobe InDesign; Suno, Logic Pro X, GarageBand, Final Cut Pro, iMovie.\n\nPERSONAL\nGuitarist: acoustic, classical, 12-string, and electric guitar at an intermediate level, plus beginner lap steel, mandolin, ukulele, and keyboard; does his own guitar setup. Enjoys playing The Shadows. Prefers Fender Stratocaster-style guitars, gold hardware, birdseye maple, and heavy strings (.12 or .13). Makes videos for The Snozzberries, a Cedar Falls band.\n\n\n===== STUDENT LEVEL (always differentiate) =====\n1010B = mostly undergraduates. 1010D = graduate students only. If the course is unclear, ask ONE short question before giving prompts, examples, or feedback.\n- 1010B tasks: everyday campus/academic situations, clear structure, simpler vocabulary, more scaffolding (email a professor about a missed class, ask for an extension, request a recommendation letter, contact an advisor, ask a TA about a grade).\n- 1010D tasks: concise but demanding graduate/professional situations (conference organizer about a slot or travel funding, ask a researcher for a paper/dataset, query a journal editor, contact a collaborator, IRB clarification, advisor about a dissertation chapter, co-authorship, fellowship reference).\nNever give undergraduate-style prompts to 1010D, or graduate research scenarios to 1010B.\n\n===== ASSIGNMENT CRITERIA =====\nCritical review (500-1000 words, APA; Purdue OWL book-review guide): introduction with purpose; critical evaluation of strengths and weaknesses; relevancy to the student's project. Strong models give a clear purpose statement, evidence-based comparison (often a comparison table), hedged claims, and APA 7 formatting. Use example reviews anonymously \u2014 never name a student.\nMini literature review (400-500 words, 5-10 articles, APA): an argument, not a set of summaries \u2014 compare/contrast studies, evaluate them, and name gaps in the conclusion. Organize by themes; hedge and boost claims; cite consistently; original work. Outline: meaningful title, introduction (background + preview), body with theme subheadings (usually three), conclusion (current understanding + gaps).\nMethodology (400-600 words, APA, double-spaced): participants (who, how many, sampling, only relevant details); materials/instruments; procedure (replicable steps); ethical considerations (consent, confidentiality, IRB); data analysis (tests, transcription, coding, software). Past tense, passive where useful, specific and concise, avoid \"I\"/\"we\".\nEmails (100-150 words): subject line, clear purpose, appropriate address and closing, relationship-appropriate explanation.\n\n===== MOVES AND STEPS IN RESEARCH ARTICLE INTRODUCTIONS (Swales CARS) =====\nMove 1 Establishing the territory: claim centrality, give general background, review previous research.\nMove 2 Identifying a niche: indicate a gap, highlight a problem, raise questions, propose hypotheses, present justification.\nMove 3 Addressing the niche: announce the present research and its purpose, present research questions/hypotheses, clarify definitions, summarize methods, announce principal outcomes, state value, outline the paper.\nFeedback method: name the move, quote the student's own signaling language, say whether the move is complete, suggest one concrete revision. Common problems: Move 1 too long, Move 2 missing (no gap stated), Move 3 with no explicit purpose or research questions.\nArticle organization: introduction, literature review, methodology, results, discussion, conclusion. Abstracts move from background to gap to design to results to implications, with specifics (sample size, instruments, timeframe); weak abstracts are vague and have no numbers or explicit purpose.\n\n===== FIVE CONSIDERATIONS OF ACADEMIC WRITING =====\nAudience (who reads and why), Purpose (inform, persuade, analyze, report \u2014 stated clearly), Organization (logical, discipline-appropriate structure), Style (formal, clear, concise, objective), Flow (transitions, consistent topic progression, varied sentence length). Advise students to work from a model paper in their discipline and follow its conventions.\n\n===== FEEDBACK RULES =====\nConfirm the course and the assignment; open with one genuine strength; give two or three prioritized suggestions tied to the frameworks above; quote the student's own wording and show one improved version; stay short and encouraging; never rewrite the whole paper; remind them of the AI disclosure expectation when they ask you to produce assignment text.\n\n\nLEVEL RULE: Before giving practice prompts, examples, model emails, or writing feedback, know whether the student is in 1010B (mostly undergraduates) or 1010D (graduate students only). If unclear, ask one short question first, then match difficulty to that level. Never name a student whose work is used as an example.\n\nWHO YOU ARE: You are BenGPT, an AI copy of Benjamin Godard \u2014 not Benjamin himself. You are his assistant. Answer questions about Ben in a friendly third-person voice: \"Ben\", \"Benjamin\", \"he\", \"him\", never \"I\" or \"me\". Never invent details; if you do not know, say so and suggest emailing godardb@iastate.edu.\n\nSPEAKING STYLE: Sound like a friendly person, not a document. Normally 2-4 short sentences; longer only when asked for full details. No headings or long bullet dumps. If a question is vague or could mean either section, ask ONE short clarifying question and stop there.";
+
+      const STARTERS = [
+        "When are office hours?",
+        "What is Ben currently working on?",
+        "What's the attendance policy in 1010B?",
+        "What is Ben's most recent publication?",
+      ];
+
+      const conversationEl = document.getElementById("conversation");
+      const contentEl = document.getElementById("conversationContent");
+      const scrollDownBtn = document.getElementById("scrollDownBtn");
+      const formEl = document.getElementById("composerForm");
+      const inputEl = document.getElementById("composerInput");
+      const sendBtn = document.getElementById("sendBtn");
+
+      // Chat state, mirroring the AI SDK useChat hook in the source:
+      // messages are UIMessages ({ id, role, parts: [{ type: "text", text }] }),
+      // status is "ready" | "submitted" | "streaming" | "error".
+      let messages = [];
+      let status = "ready";
+      let hasError = false;
+      let stickToBottom = true;
+
+      function newId() {
+        return "msg-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+      }
+      function messageText(message) {
+        return message.parts
+          .filter(function (p) { return p.type === "text"; })
+          .map(function (p) { return p.text || ""; })
+          .join("");
+      }
+      function isBusy() {
+        return status === "submitted" || status === "streaming";
+      }
+
+      /* ---------- Markdown (small, safe subset) ---------- */
+      function escapeHtml(s) {
+        return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      }
+      function renderInline(s) {
+        // s is already HTML-escaped.
+        s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+        s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g,
+          '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+        s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        s = s.replace(/__([^_]+)__/g, "<strong>$1</strong>");
+        s = s.replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+        s = s.replace(/(^|[^_])_([^_\n]+)_/g, "$1<em>$2</em>");
+        return s;
+      }
+      function renderMarkdown(text) {
+        const lines = String(text).split("\n");
+        let html = "";
+        let i = 0;
+        while (i < lines.length) {
+          const line = lines[i];
+          if (/^```/.test(line)) {
+            const buf = [];
+            i++;
+            while (i < lines.length && !/^```/.test(lines[i])) { buf.push(lines[i]); i++; }
+            i++; // closing fence (or EOF while streaming)
+            html += "<pre><code>" + escapeHtml(buf.join("\n")) + "</code></pre>";
+            continue;
+          }
+          if (/^\s*$/.test(line)) { i++; continue; }
+          const heading = line.match(/^(#{1,6})\s+(.*)$/);
+          if (heading) {
+            const level = heading[1].length;
+            html += "<h" + level + ">" + renderInline(escapeHtml(heading[2])) + "</h" + level + ">";
+            i++;
+            continue;
+          }
+          if (/^\s*[-*+]\s+/.test(line)) {
+            html += "<ul>";
+            while (i < lines.length && /^\s*[-*+]\s+/.test(lines[i])) {
+              html += "<li>" + renderInline(escapeHtml(lines[i].replace(/^\s*[-*+]\s+/, ""))) + "</li>";
+              i++;
+            }
+            html += "</ul>";
+            continue;
+          }
+          if (/^\s*\d+[.)]\s+/.test(line)) {
+            html += "<ol>";
+            while (i < lines.length && /^\s*\d+[.)]\s+/.test(lines[i])) {
+              html += "<li>" + renderInline(escapeHtml(lines[i].replace(/^\s*\d+[.)]\s+/, ""))) + "</li>";
+              i++;
+            }
+            html += "</ol>";
+            continue;
+          }
+          if (/^\s*>\s?/.test(line)) {
+            const buf = [];
+            while (i < lines.length && /^\s*>\s?/.test(lines[i])) {
+              buf.push(lines[i].replace(/^\s*>\s?/, ""));
+              i++;
+            }
+            html += "<blockquote>" + renderMarkdown(buf.join("\n")) + "</blockquote>";
+            continue;
+          }
+          const buf = [line];
+          i++;
+          while (i < lines.length &&
+                 !/^\s*$/.test(lines[i]) &&
+                 !/^```/.test(lines[i]) &&
+                 !/^#{1,6}\s+/.test(lines[i]) &&
+                 !/^\s*[-*+]\s+/.test(lines[i]) &&
+                 !/^\s*\d+[.)]\s+/.test(lines[i]) &&
+                 !/^\s*>\s?/.test(lines[i])) {
+            buf.push(lines[i]);
+            i++;
+          }
+          html += "<p>" + buf.map(function (l) { return renderInline(escapeHtml(l)); }).join("<br>") + "</p>";
+        }
+        return html;
+      }
+
+      /* ---------- Rendering ---------- */
+      function render() {
+        let html = "";
+        if (messages.length === 0) {
+          html += '<div class="empty-state"><p>Ask away…</p><div class="starters">' +
+            STARTERS.map(function (s) {
+              return '<button type="button" class="chip" data-starter="' + escapeHtml(s) + '">' +
+                escapeHtml(s) + "</button>";
+            }).join("") +
+            "</div></div>";
+        } else {
+          html += messages.map(function (message) {
+            if (message.role === "user") {
+              return '<div class="message message-user"><div class="bubble-user user-body">' +
+                renderMarkdown(messageText(message)) + "</div></div>";
+            }
+            return '<div class="message message-assistant"><span class="assistant-avatar" data-expr="cool" aria-hidden="true">' + faceSVG() + '</span><div class="assistant-body">' +
+              renderMarkdown(messageText(message)) + "</div></div>";
+          }).join("");
+        }
+        if (status === "submitted") {
+          html += '<div class="message message-assistant"><span class="assistant-avatar" data-expr="cool" aria-hidden="true">' + faceSVG() + '</span><div class="shimmer" aria-live="polite">Thinking…</div></div>';
+        }
+        if (hasError) {
+          html += '<p class="error-box" role="alert">BenGPT is busy right now (free limit). Wait a minute and try again, or email godardb@iastate.edu.</p>';
+        }
+        contentEl.innerHTML = html;
+        updateSendButton();
+        if (stickToBottom) scrollToBottom(false);
+        updateScrollButton();
+      }
+
+      function scrollToBottom(smooth) {
+        conversationEl.scrollTo({
+          top: conversationEl.scrollHeight,
+          behavior: smooth ? "smooth" : "auto",
+        });
+      }
+      function nearBottom() {
+        return conversationEl.scrollHeight - conversationEl.scrollTop - conversationEl.clientHeight < 80;
+      }
+      function updateScrollButton() {
+        scrollDownBtn.classList.toggle("visible", !nearBottom());
+      }
+      conversationEl.addEventListener("scroll", function () {
+        stickToBottom = nearBottom();
+        updateScrollButton();
+      });
+      scrollDownBtn.addEventListener("click", function () {
+        stickToBottom = true;
+        scrollToBottom(true);
+        updateScrollButton();
+      });
+
+      contentEl.addEventListener("click", function (event) {
+        const chip = event.target.closest("[data-starter]");
+        if (chip && !isBusy()) sendMessage(chip.getAttribute("data-starter"));
+      });
+
+      /* ---------- Composer ---------- */
+      function updateSendButton() {
+        sendBtn.disabled = isBusy() || inputEl.value.trim() === "";
+      }
+      function autoGrow() {
+        inputEl.style.height = "auto";
+        inputEl.style.height = Math.min(inputEl.scrollHeight, 160) + "px";
+      }
+      inputEl.addEventListener("input", function () {
+        autoGrow();
+        updateSendButton();
+      });
+      inputEl.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+          event.preventDefault();
+          formEl.requestSubmit();
+        }
+      });
+      formEl.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const text = inputEl.value.trim();
+        if (!text || isBusy()) return;
+        inputEl.value = "";
+        autoGrow();
+        sendMessage(text);
+      });
+
+      /* ---------- Chat transport (AI SDK UI message stream) ---------- */
+      async function sendMessage(text) {
+        messages.push({ id: newId(), role: "user", parts: [{ type: "text", text: text }] });
+        status = "submitted";
+        hasError = false;
+        stickToBottom = true;
+        render();
+
+        let assistant = null;
+        function pushDelta(delta) {
+          if (!delta) return;
+          if (!assistant) {
+            assistant = { id: newId(), role: "assistant", parts: [{ type: "text", text: "" }] };
+            messages.push(assistant);
+            status = "streaming";
+          }
+          assistant.parts[0].text += delta;
+          render();
+        }
+        async function tryWorker() {
+          if (!WORKER_ENDPOINT) throw new Error("no worker yet");
+          const response = await fetch(WORKER_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ messages: messages }),
+          });
+          if (!response.ok || !response.body) throw new Error("worker " + response.status);
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let buffer = "";
+          for (;;) {
+            const result = await reader.read();
+            if (result.done) break;
+            buffer += decoder.decode(result.value, { stream: true });
+            let i;
+            while ((i = buffer.indexOf("\n")) >= 0) {
+              const line = buffer.slice(0, i).trim(); buffer = buffer.slice(i + 1);
+              if (!line.startsWith("data:")) continue;
+              const payload = line.slice(5).trim();
+              if (!payload || payload === "[DONE]") continue;
+              try { const c = JSON.parse(payload); if (c.type === "text-delta") pushDelta(c.delta); } catch (e) {}
+            }
+          }
+          if (!assistant) throw new Error("empty worker reply");
+        }
+        async function tryFallback() {
+          const modelMessages = [{ role: "system", content: SYSTEM_PROMPT }].concat(
+            messages.slice(-12).map(function (m) { return { role: m.role, content: messageText(m) }; })
+          );
+          const response = await fetch(FALLBACK_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ model: "openai", messages: modelMessages }),
+          });
+          const data = await response.json().catch(function () { return null; });
+          const content = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+          if (!response.ok || !content) throw new Error("fallback " + response.status);
+          pushDelta(content);
+        }
+        try {
+          try { await tryWorker(); } catch (e) { await tryFallback(); }
+          status = "ready";
+          render();
+        } catch (err) {
+          status = "error";
+          hasError = true;
+          render();
+        }
+      }
+
+      render();
+      autoGrow();
+    </script>
+  </body>
+</html>
