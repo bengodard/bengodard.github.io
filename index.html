@@ -491,8 +491,19 @@
   .cv-card .s { color: var(--muted); display: block; margin-top: 6px; }
 
   /* contact + footer */
-  .contact-panel { padding: 32px 30px; text-align: center; }
-  .contact-panel .chip-row { justify-content: center; margin-top: 6px; }
+  .contact-panel { padding: 36px 38px; }
+  .contact-layout { display: flex; align-items: center; gap: 40px; }
+  .contact-photo { width: 248px; height: 248px; flex: 0 0 auto; margin: 0; }
+  .contact-details { text-align: left; min-width: 0; }
+  .contact-details p { margin: 0 0 10px; font-size: 1.12rem; overflow-wrap: anywhere; }
+  .contact-panel .chip-row { justify-content: flex-start; margin-top: 18px; }
+  @media (max-width: 640px) {
+    .contact-panel { padding: 28px 22px; }
+    .contact-layout { flex-direction: column; gap: 24px; text-align: center; }
+    .contact-photo { width: 208px; height: 208px; }
+    .contact-details { text-align: center; }
+    .contact-panel .chip-row { justify-content: center; }
+  }
   footer { margin-top: 96px; border-top: 1px solid var(--line); }
   footer .inner {
     max-width: 1140px; margin: 0 auto; padding: 26px 24px calc(26px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
@@ -762,11 +773,16 @@
   <section class="block" id="contact" aria-labelledby="contact-heading">
     <h2 class="section-title grad-text" id="contact-heading" style="text-align:center">Contact</h2>
     <div class="glass contact-panel rv" style="margin-top:26px">
-      <div class="photo-ring" style="margin:0 auto 18px"><img src="assetb64:assets/asset-01-c6470857.jpg.b64.txt" alt="Benjamin Godard portrait" width="224" height="224" /></div>
-      <p><a href="mailto:benjamingodard1@gmail.com">benjamingodard1@gmail.com</a></p>
-      <div class="chip-row">
-        <a class="chip-link" href="https://www.linkedin.com/in/benjamin-godard-09ab81381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a class="chip-link" href="https://engl.iastate.edu/profiles/benjamin-godard/" target="_blank" rel="noopener noreferrer">ISU Profile</a>
+      <div class="contact-layout">
+        <div class="photo-ring contact-photo"><img src="assetb64:assets/asset-01-c6470857.jpg.b64.txt" alt="Benjamin Godard portrait" width="248" height="248" /></div>
+        <div class="contact-details">
+          <p><a href="mailto:benjamingodard1@gmail.com">benjamingodard1@gmail.com</a></p>
+          <p><a href="mailto:godardb@iastate.edu">godardb@iastate.edu</a></p>
+          <div class="chip-row">
+            <a class="chip-link" href="https://www.linkedin.com/in/benjamin-godard-09ab81381" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="chip-link" href="https://engl.iastate.edu/profiles/benjamin-godard/" target="_blank" rel="noopener noreferrer">ISU Profile</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
