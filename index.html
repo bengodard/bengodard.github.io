@@ -565,19 +565,9 @@
   main#top .ac-violet { --ac: #c4b5fd; }
   main#top .ac-pink { --ac: #f9a8d4; }
   main#top .ac-gold { --ac: #fcd34d; }
-  /* Dissertation rectangle: deliberately NOT the page gradient — deep
-     teal-slate glass with a cyan contour, so it reads as its own panel
-     sitting on the purplish/reddish/bluish page. */
-  main#top .focus-panel {
-    background:
-      radial-gradient(520px 300px at 85% -10%, rgba(45, 212, 191, .28), transparent 65%),
-      linear-gradient(150deg, #04252b 0%, #07332f 42%, #0a2a3a 72%, #111c2e 100%);
-    background-size: 180% 180%, 180% 180%;
-    border: 1px solid rgba(94, 234, 212, .55);
-    box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .85), inset 0 1px 0 rgba(153, 246, 228, .22);
-  }
-  main#top .dissertation-label { color: #5eead4; letter-spacing: .04em; text-transform: uppercase; }
-  main#top .focus-panel .contrast-list .ipa { color: #99f6e4; }
+  /* Dissertation rectangle: its original opaque bluish-purplish panel
+     (see .focus-panel above), sitting on top of the page background —
+     no tint override, so it never merges into the main gradient. */
   @media (prefers-reduced-motion: reduce) { main#top { animation: none; } }
 
   @media (prefers-reduced-motion: reduce) {
