@@ -303,6 +303,7 @@
   .recipes-back svg { width: 16px; height: 16px; }
   .recipes-back:hover, .recipes-back:focus-visible { opacity: 1; background: rgba(51, 26, 16, .78); }
   @media (prefers-reduced-motion: reduce) { .recipes-back { transition: none; } }
+  .recipes-switch{position:fixed;z-index:21;top:max(12px,env(safe-area-inset-top,0px));right:14px;display:flex;gap:6px}.recipes-switch button{min-height:40px;padding:8px 14px;border-radius:999px;font:600 .9rem inherit;color:rgba(255,246,236,.92);background:rgba(51,26,16,.55);border:1px solid rgba(255,246,236,.28);backdrop-filter:blur(8px);cursor:pointer}.recipes-switch button[aria-pressed="true"]{background:rgba(255,246,236,.92);color:#331a10}
   .recipes-frame { display: block; flex: 1 1 auto; width: 100%; min-height: 0; border: none; background: var(--bg); }
 
   /* ---------- featured applications ---------- */
@@ -688,7 +689,8 @@
 <!-- ================= RECIPES (full-page embedded view) ================= -->
 <div class="recipes-view hidden" id="recipesView">
   <a class="recipes-back" href="#top" aria-label="Back to main page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Back</a>
-  <iframe class="recipes-frame" id="recipesFrame" title="Ben's Recipes" data-src="assets/ben-s-recipes-3a269dba.html"></iframe>
+  <div class="recipes-switch" role="group" aria-label="Recipe collection"><button type="button" id="recipesDoneBtn" aria-pressed="true">Ben's Recipes</button><button type="button" id="recipesFutureBtn" aria-pressed="false">Future Recipes</button></div>
+  <iframe class="recipes-frame" id="recipesFrame" title="Ben's Recipes" data-src="assets/ben-s-recipes-3a269dba.html" data-done-src="assets/ben-s-recipes-3a269dba.html" data-future-src="assets/ben-s-future-recipes-34da8e56.html"></iframe>
 </div>
 
 
@@ -1104,6 +1106,21 @@ setTimeout(() => {
       ".sidebar{padding-top:78px}";
     doc.head.appendChild(style);
   }
+  function switchRecipes(future) {
+    var frame = document.getElementById("recipesFrame");
+    var doneBtn = document.getElementById("recipesDoneBtn");
+    var futureBtn = document.getElementById("recipesFutureBtn");
+    if (!frame) return;
+    var src = frame.getAttribute(future ? "data-future-src" : "data-done-src");
+    if (doneBtn) doneBtn.setAttribute("aria-pressed", future ? "false" : "true");
+    if (futureBtn) futureBtn.setAttribute("aria-pressed", future ? "true" : "false");
+    frame.title = future ? "Ben's Future Recipes" : "Ben's Recipes";
+    if (src && frame.getAttribute("src") !== src) frame.setAttribute("src", src);
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.id === "recipesFutureBtn") switchRecipes(true);
+    if (e.target.id === "recipesDoneBtn") switchRecipes(false);
+  });
   function loadRecipesFrame() {
     var frame = document.getElementById("recipesFrame");
     if (frame && !frame.getAttribute("src") && frame.getAttribute("data-src"))
